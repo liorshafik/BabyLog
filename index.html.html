@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>יומן תינוק</title>
+<style>
+:root{--bg:#14161c;--card:#1f232c;--tx:#f3eee6;--mu:#a3a9b6;--ln:#2c313c;--feed:#33476e;--dia:#6b4f36;--slp:#4b3f73;--oth:#37604f;--ac:#f0c27e;--ink:#14161c}
+@media (prefers-color-scheme:light){:root{--bg:#f6f1ea;--card:#fffdf9;--tx:#262320;--mu:#6c6660;--ln:#e3dacd;--feed:#c9d6f0;--dia:#f0d9bf;--slp:#d9d0f2;--oth:#cfe8db;--ac:#b9772a;--ink:#fff}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:560px;margin:0 auto;padding:14px 14px 120px}
+h2{font-size:15px;font-weight:600;color:var(--mu);margin:20px 4px 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{grid-template-columns:1fr 1fr 1fr}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.b{border-radius:20px;min-height:104px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:20px;font-weight:700;color:var(--tx);transition:transform .08s}
+.b:active{transform:scale(.96)}
+.b .i{font-size:34px;line-height:1}
+.b small{font-size:13px;font-weight:500;color:var(--mu);min-height:16px}
+.feed{background:var(--feed)}.dia{background:var(--dia)}.slp{background:var(--slp)}.oth{background:var(--oth)}
+.wide{grid-column:1/-1;min-height:84px;flex-direction:row;gap:12px}
+.sum{display:flex;justify-content:space-around;background:var(--card);border-radius:18px;padding:12px 6px;font-size:18px;font-weight:700}
+.sum span{text-align:center}.sum small{display:block;font-size:12px;color:var(--mu);font-weight:500}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:6px;font-size:17px}
+.row .t{font-variant-numeric:tabular-nums;color:var(--mu);min-width:48px}
+.row .x{margin-inline-start:auto;background:none;color:var(--mu);font-size:20px;padding:6px 10px}
+.empty{color:var(--mu);text-align:center;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top h1{font-size:22px;margin:4px}
+.ex{background:var(--ac);color:var(--ink);border-radius:14px;padding:10px 16px;font-size:16px;font-weight:700}
+#toast{position:fixed;inset-inline:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:536px;margin:0 auto;background:var(--tx);color:var(--bg);border-radius:18px;padding:12px 14px;display:none;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:17px;box-shadow:0 6px 24px #0006}
+#toast.on{display:flex}
+#toast button{background:var(--bg);color:var(--tx);border-radius:12px;padding:8px 14px;font-weight:700;font-size:16px}
+#toast .u{margin-inline-start:auto}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:5}
+#modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.chips{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.chip{background:var(--bg);color:var(--tx);border-radius:999px;padding:10px 16px;font-size:16px;font-weight:600}
+.chip.on{background:var(--ac);color:var(--ink)}
+textarea{width:100%;height:36vh;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:12px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:none}
+.acts{display:flex;gap:8px;margin-top:10px}.acts button{flex:1;padding:14px;border-radius:14px;font-size:17px;font-weight:700}
+.p{background:var(--ac);color:var(--ink)}.s{background:var(--bg);color:var(--tx)}
+footer{color:var(--mu);font-size:12px;text-align:center;margin-top:22px}
+.tabs{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:16px;margin:10px 0}
+.tabs button{flex:1;padding:12px 4px;border-radius:12px;background:none;font-size:17px;font-weight:700;color:var(--mu)}
+.tabs button.on{background:var(--ac);color:var(--ink)}
+input{font:inherit;font-size:17px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px;min-width:0}
+#toast input{background:#fff;color:#111;flex:1 1 130px}
+.frm{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.frm input{flex:1 1 90px}
+.row.al{outline:2px solid var(--ac)}
+section[hidden]{display:none}
+.top{flex-wrap:wrap;gap:8px}.top h1{display:none}
+.nm{flex:1 1 150px;font-size:22px;font-weight:700}
+.top .ex{padding:10px 12px}.ex.s2{background:var(--card);color:var(--tx)}
+#imodal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:5}
+#imodal.on{display:flex}
+.tabs button{font-size:14px;padding:12px 2px}
+#leaps{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:15px}
+#leaps td,#leaps th{padding:10px 8px;text-align:start;background:var(--card)}
+#leaps th{background:none;color:var(--mu);font-weight:600;font-size:13px;padding:0 8px}
+#leaps td:first-child{border-start-start-radius:12px;border-end-start-radius:12px;font-weight:700}
+#leaps td:last-child{border-start-end-radius:12px;border-end-end-radius:12px}
+#leaps tr.now td{background:var(--ac);color:var(--ink);font-weight:700}
+#leaps tr.past td{opacity:.55}
+.tr{border-radius:16px;padding:12px 14px;margin-top:10px;font-weight:700;font-size:18px}
+.tr.ok{background:var(--oth)}.tr.wa{background:var(--dia)}.tr.hi{background:#a8342f;color:#fff}
+#twarn .empty{font-weight:700;color:var(--tx);background:var(--card);border-radius:14px;margin-top:8px;text-align:start}
+.langs .chip{padding:6px 12px;font-size:14px}
+.ti{font:inherit;font-size:17px;font-variant-numeric:tabular-nums;color:var(--mu);background:none;border:0;border-bottom:1px dashed var(--mu);border-radius:0;padding:2px 0;width:5.2em;direction:ltr;text-align:center}
+.inf{width:32px;height:32px;border-radius:50%;background:none;border:1.5px solid currentColor;font:italic 700 15px Georgia,serif;margin-inline-start:6px;padding:0;color:inherit;vertical-align:middle;opacity:.85}
+#lmodal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:5}
+#lmodal.on{display:flex}
+#lb{max-height:52vh;overflow:auto;line-height:1.6;font-size:16px}
+#lb p{margin:6px 0}#lb b{display:block;margin-top:10px}#lb ul{margin:4px 0;padding-inline-start:22px}
+</style>
+</head>
+<body>
+<main>
+  <div class="chips langs" id="langs" data-nt style="margin-bottom:8px"></div>
+  <div class="top"><h1>👶 יומן</h1><input id="nm" class="nm" placeholder="👶 שם התינוק" maxlength="40"><button class="ex" id="exBtn">ייצוא</button><button class="ex s2" id="imBtn">ייבוא</button></div>
+  <div class="tabs" id="tabs"><button data-p="p1" class="on">יומן</button><button data-p="p2">אוכל</button><button data-p="p3">התפתחות</button><button data-p="p4">קפיצות</button><button data-p="p5">בריאות</button></div>
+  <section id="p1">
+  <div class="sum" id="sum"></div>
+
+  <h2>האכלה</h2>
+  <div class="grid">
+    <button class="b feed" data-k="bl"><span class="i">🤱</span>שמאל<small></small></button>
+    <button class="b feed" data-k="br"><span class="i">🤱</span>ימין<small></small></button>
+    <button class="b feed" data-k="bt"><span class="i">🍼</span>בקבוק<small></small></button>
+    <button class="b feed" data-k="pm"><span class="i">🫙</span>שאיבה<small></small></button>
+  </div>
+
+  <h2>טיטול</h2>
+  <div class="grid g3">
+    <button class="b dia" data-k="pe"><span class="i">💧</span>פיפי<small></small></button>
+    <button class="b dia" data-k="po"><span class="i">💩</span>קקי<small></small></button>
+    <button class="b dia" data-k="pb"><span class="i">💧💩</span>שניהם<small></small></button>
+  </div>
+
+  <h2>שינה</h2>
+  <div class="grid"><button class="b slp wide" id="sleepBtn"></button></div>
+
+  <h2>עוד</h2>
+  <div class="grid g3"><button class="b oth" data-k="vd"><span class="i">☀️</span>ויטמין D<small></small></button>
+  <button class="b oth" data-k="fe"><span class="i">🟤</span>ברזל<small></small></button>
+  <button class="b oth" data-k="md"><span class="i">💊</span>תרופה<small></small></button></div>
+
+  <h2>היום</h2>
+  <div id="log"></div>
+  </section>
+<section id="p2" hidden>
+  <h2>טעימה חדשה</h2><div class="chips" id="fchips"></div>
+  <div class="frm"><input id="fin" placeholder="מאכל אחר"><button class="ex" id="fadd">הוסף</button></div>
+  <h2 id="fcount"></h2><div id="flog"></div>
+  <div class="empty">לחיצה על האימוג׳י מחליפה תגובה</div>
+</section>
+<section id="p3" hidden>
+  
+  <h2>מדידה חדשה</h2>
+  <div class="frm"><input id="mw" inputmode="decimal" placeholder="משקל ק״ג"><input id="ml" inputmode="decimal" placeholder="אורך ס״מ"><input id="mh" inputmode="decimal" placeholder="היקף ראש"></div>
+  <div class="acts"><button class="p" id="msave">שמור מדידה</button></div>
+  <div id="mlog" style="margin-top:10px"></div>
+  <h2>אבני דרך</h2><div id="mil"></div>
+  <div class="empty">קצב שונה בין תינוקות. חששות: לפנות לאחות טיפת חלב או לרופא.</div>
+</section>
+<section id="p4" hidden>
+  <h2>תאריך לידה</h2><div class="frm"><input type="date" id="bd"><b id="age"></b></div>
+  <h2>נולד בשבוע הריון</h2>
+  <div class="frm"><input id="gw" type="number" inputmode="numeric" min="23" max="44" placeholder="שבוע"><input id="gd" type="number" inputmode="numeric" min="0" max="6" placeholder="יום (0-6)"></div>
+  <div class="sum" id="agebox" style="margin-top:12px"></div>
+  <h2>קפיצות התפתחות</h2>
+  <div style="overflow-x:auto"><table id="leaps"></table></div>
+  <div class="empty">הערכה גסה לפי מועד הלידה הצפוי, ולא אבחון. כל תינוק בקצב שלו, והתאריכים יכולים לזוז בשבוע-שבועיים.</div>
+</section>
+<section id="p5" hidden>
+  <h2>חום</h2>
+  <div class="frm"><input id="tv" inputmode="decimal" placeholder="°C  37.5"><button class="ex" id="tsave">שמור</button></div>
+  <div class="chips" id="tm" style="margin-top:10px"></div>
+  <div id="tres"></div><div id="twarn"></div>
+  <h2>תסמינים</h2>
+  <div class="chips" id="sy"></div>
+  <div class="frm"><input id="sin" placeholder="תסמין אחר"><button class="ex" id="sadd">הוסף</button></div>
+  <h2>רישומים</h2><div id="hlog"></div>
+  <div class="empty">מידע כללי בלבד, לא תחליף לרופא. תינוק מתחת לגיל 3 חודשים עם חום 38° ומעלה: לפנות מיד לרופא.</div>
+</section>
+<footer>הנתונים נשמרים רק במכשיר הזה. ניקוי נתוני דפדפן ימחק אותם, לכן כדאי לייצא מדי פעם.</footer>
+</main>
+
+<div id="toast"></div>
+<div id="lmodal"><div class="sheet">
+  <h3 id="lt" style="margin:0 0 4px;font-size:21px"></h3><div id="lw" style="color:var(--mu);margin-bottom:6px"></div>
+  <div id="lb"></div>
+  <div class="acts"><button class="s" id="lcl">סגירה</button></div>
+</div></div>
+<div id="imodal"><div class="sheet">
+  <div class="acts" style="margin:0 0 10px"><label class="p" style="flex:1;padding:14px;border-radius:14px;font-size:17px;font-weight:700;text-align:center;cursor:pointer">בחירת קובץ<input type="file" id="ifile" accept=".txt,text/plain" hidden></label></div>
+  <textarea id="itxt" placeholder="או הדביקו כאן את הטקסט" style="height:22vh"></textarea>
+  <div id="imsg" class="empty"></div>
+  <div class="acts"><button class="p" id="igo">ייבוא</button><button class="s" id="icl">סגירה</button></div>
+</div></div>
+<div id="modal"><div class="sheet">
+  <div class="chips" id="range"></div>
+  <textarea id="txt" readonly></textarea>
+  <div class="acts"><button class="p" id="copyBtn">העתקה</button><button class="s" id="closeBtn">סגירה</button></div>
+</div></div>
+
+<script>
+var T={bl:['🤱','הנקה שמאל'],br:['🤱','הנקה ימין'],bt:['🍼','בקבוק'],pm:['🫙','שאיבה'],pe:['💧','פיפי'],po:['💩','קקי'],pb:['💧💩','פיפי וקקי'],vd:['☀️','ויטמין D'],md:['💊','תרופה'],fe:['🟤','ברזל'],sl:['😴','שינה']};
+var ev=[],sleepStart=null,tTimer=null,rangeDays=1;
+try{ev=JSON.parse(localStorage.getItem('babylog')||'[]')}catch(e){ev=[]}
+try{sleepStart=+localStorage.getItem('babysleep')||null}catch(e){}
+function save(){try{localStorage.setItem('babylog',JSON.stringify(ev))}catch(e){}}
+function saveSleep(){try{if(sleepStart)localStorage.setItem('babysleep',sleepStart);else localStorage.removeItem('babysleep')}catch(e){}}
+function $(s){return document.querySelector(s)}
+function hm(t){var d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function dayKey(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function dayStr(t){return new Date(t).toLocaleDateString(LC(),{weekday:'long',day:'numeric',month:'numeric'})}
+function dur(m){var h=Math.floor(m/60),r=m%60;return h?h+':'+String(r).padStart(2,'0')+' ש׳':r+' דק׳'}
+function ago(t){var m=Math.floor((Date.now()-t)/60000);if(m<1)return 'עכשיו';return 'לפני '+dur(m)}
+function label(e){var s=T[e.k][1];if(e.k==='sl')s+=' '+dur(e.v||0);else if(e.k==='bt'&&e.v)s+=' '+e.v+' מ״ל';else if(e.k==='md'&&e.n)s+=' · '+e.n;return s}
+
+function add(k,v,t){var e={id:Date.now()+Math.random(),t:t||Date.now(),k:k,v:v};ev.push(e);save();render();return e}
+function toast(html,undoId,chips){fl();
+  var el=$('#toast');el.innerHTML='';
+  var s=document.createElement('span');s.textContent='✓ נשמר';el.appendChild(s);
+  if(chips){chips.forEach(function(c){var b=document.createElement('button');b.textContent=c;b.onclick=function(){var e=ev.find(function(x){return x.id===undoId});if(e){e.v=c;save();render()}toast0()};el.appendChild(b)})}
+  var u=document.createElement('button');u.className='u';u.textContent='בטל';
+  u.onclick=function(){ev=ev.filter(function(x){return x.id!==undoId});save();render();toast0()};
+  el.appendChild(u);el.className='on';
+  clearTimeout(tTimer);tTimer=setTimeout(toast0,chips?9000:5000);
+}
+var pend=null;function fl(){var f=pend;pend=null;if(f)f()}function expire(){fl();toast0()}function toast0(){pend=null;$('#toast').className=''}
+function tb(parts,undo,ms,flush){fl();var el=$('#toast');el.innerHTML='';var s=document.createElement('span');s.textContent='✓ נשמר';el.appendChild(s);
+  parts.forEach(function(p){if(p instanceof Element){el.appendChild(p)}else{var b=document.createElement('button');b.textContent=p[0];b.onclick=p[1];el.appendChild(b)}});
+  var u=document.createElement('button');u.className='u';u.textContent='בטל';u.onclick=function(){pend=null;undo();toast0()};el.appendChild(u);
+  pend=flush||null;el.className='on';clearTimeout(tTimer);tTimer=setTimeout(expire,ms)}
+function toastBottle(id){
+  var setV=function(v){var e=ev.find(function(x){return x.id===id});if(e){e.v=v;save();render()}toast0()};
+  var parts=[60,90,120,150,180].map(function(n){return [n,function(){setV(n)}]});
+  var i=document.createElement('input');i.type='number';i.inputMode='numeric';i.min='1';i.placeholder='כמות אחרת (מ״ל)';i.oninput=i.onfocus=function(){clearTimeout(tTimer);tTimer=setTimeout(expire,20000)};
+  i.onkeydown=function(k){if(k.key==='Enter'&&+i.value>0)setV(+i.value)};
+  parts.push(i,['שמור',function(){if(+i.value>0)setV(+i.value);else toast0()}]);
+  tb(parts,function(){ev=ev.filter(function(x){return x.id!==id});save();render()},30000,function(){if(+i.value>0)setV(+i.value)});
+}
+function toastMed(id){
+  var setN=function(n){var e=ev.find(function(x){return x.id===id});if(e){e.n=n;save();render()}toast0()};
+  var seen=[];ev.slice().reverse().forEach(function(e){if(e.k==='md'&&e.n&&seen.indexOf(e.n)<0&&seen.length<3)seen.push(e.n)});
+  var parts=seen.map(function(n){return [n,function(){setN(n)}]});
+  var i=document.createElement('input');i.placeholder='שם התרופה';i.oninput=i.onfocus=function(){clearTimeout(tTimer);tTimer=setTimeout(expire,20000)};
+  i.onkeydown=function(k){if(k.key==='Enter'&&i.value.trim())setN(i.value.trim())};
+  parts.push(i,['שמור',function(){if(i.value.trim())setN(i.value.trim());else toast0()}]);
+  tb(parts,function(){ev=ev.filter(function(x){return x.id!==id});save();render()},25000,function(){if(i.value.trim())setN(i.value.trim())});
+}
+
+document.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){
+  var k=b.dataset.k,e=add(k);
+  if(k==='md')toastMed(e.id);else if(k==='bt')toastBottle(e.id);else toast('',e.id);
+  if(navigator.vibrate)try{navigator.vibrate(30)}catch(x){}
+}});
+
+$('#sleepBtn').onclick=function(){
+  if(sleepStart){var m=Math.max(1,Math.round((Date.now()-sleepStart)/60000));var e=add('sl',m,sleepStart);sleepStart=null;saveSleep();render();toast('',e.id)}
+  else{sleepStart=Date.now();saveSleep();render()}
+};
+
+function render(){
+  var today=dayKey(Date.now()),td=ev.filter(function(e){return dayKey(e.t)===today});
+  var c=function(ks){return td.filter(function(e){return ks.indexOf(e.k)>-1}).length};
+  var sl=td.filter(function(e){return e.k==='sl'}).reduce(function(a,e){return a+(e.v||0)},0);
+  $('#sum').innerHTML='<span>'+c(['bl','br','bt'])+'<small>🍼 האכלות</small></span><span>'+c(['pe','pb'])+'<small>💧 פיפי</small></span><span>'+c(['po','pb'])+'<small>💩 קקי</small></span><span>'+(sl?dur(sl):'0')+'<small>😴 שינה</small></span>';
+  document.querySelectorAll('[data-k]').forEach(function(b){
+    var k=b.dataset.k,l=ev.filter(function(e){return e.k===k}).pop();
+    b.querySelector('small').textContent=l?ago(l.t):'';
+  });
+  var sb=$('#sleepBtn');
+  if(sleepStart){sb.innerHTML='<span class="i">☀️</span>התעורר · '+dur(Math.floor((Date.now()-sleepStart)/60000))}
+  else{var ls=ev.filter(function(e){return e.k==='sl'}).pop();sb.innerHTML='<span class="i">😴</span>נרדם'+(ls?'<small>התעורר '+ago(ls.t+(ls.v||0)*60000)+'</small>':'')}
+  var L=$('#log');if(document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('ti'))return;L.innerHTML='';
+  if(!td.length){L.innerHTML='<div class="empty">אין עדיין</div>'}
+  td.slice().sort(function(a,b){return b.t-a.t}).forEach(function(e){
+    var r=document.createElement('div');r.className='row';
+    r.innerHTML='<input type="time" class="ti" value="'+hm(e.t)+'"><span>'+T[e.k][0]+'</span><span>'+label(e)+'</span>';
+    var x=document.createElement('button');x.className='x';x.textContent='✕';x.setAttribute('aria-label','מחיקה');
+    x.onclick=function(){if(confirm('למחוק?')){ev=ev.filter(function(y){return y.id!==e.id});save();render()}};
+    var ti=r.querySelector('.ti');ti.onchange=function(){var p=ti.value.split(':');if(p.length<2)return;var d=new Date(e.t);d.setHours(+p[0],+p[1],0,0);e.t=d.getTime();ev.sort(function(a,b){return a.t-b.t});save();render()};r.appendChild(x);L.appendChild(r);
+  });
+}
+
+function build(){
+  var from=rangeDays===0?0:(function(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(rangeDays-1));return d.getTime()})();
+  var list=ev.filter(function(e){return e.t>=from}).sort(function(a,b){return a.t-b.t});
+  if(!list.length&&!fd.length&&!ms.length&&!hl.length)return 'אין רישומים בטווח הזה';
+  var days={},order=[];
+  list.forEach(function(e){var k=dayKey(e.t);if(!days[k]){days[k]=[];order.push(k)}days[k].push(e)});
+  var out=['יומן תינוק'+(nm?': '+nm:'')];
+  order.reverse().forEach(function(k){
+    var d=days[k],n=function(ks){return d.filter(function(e){return ks.indexOf(e.k)>-1}).length};
+    var sl=d.filter(function(e){return e.k==='sl'}).reduce(function(a,e){return a+(e.v||0)},0);
+    out.push('','== '+dayStr(d[0].t)+' ==','סיכום: האכלות '+n(['bl','br','bt'])+' | פיפי '+n(['pe','pb'])+' | קקי '+n(['po','pb'])+' | שינה '+dur(sl),'');
+    d.forEach(function(e){out.push(hm(e.t)+'  '+label(e))});
+  });
+  return out.concat(extras()).join('\n');
+}
+function showEx(){
+  var R=$('#range');R.innerHTML='';
+  [['יום',1],['3 ימים',3],['שבוע',7],['הכל',0]].forEach(function(r){
+    var b=document.createElement('button');b.className='chip'+(r[1]===rangeDays?' on':'');b.textContent=r[0];
+    b.onclick=function(){rangeDays=r[1];showEx()};R.appendChild(b);
+  });
+  $('#txt').value=xtxt(build());$('#modal').className='on';
+}
+$('#exBtn').onclick=showEx;
+$('#closeBtn').onclick=function(){$('#modal').className=''};
+$('#modal').onclick=function(e){if(e.target===this)this.className=''};
+function doCopy(){
+  var ta=$('#txt'),t=ta.value;
+  var ok=function(){$('#copyBtn').textContent='הועתק ✓';setTimeout(function(){$('#copyBtn').textContent='העתקה'},1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else fb();
+  function fb(){ta.removeAttribute('readonly');ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.setAttribute('readonly','')}
+}
+$('#copyBtn').onclick=doCopy;
+
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var fd=ld('babyfood',[]),ms=ld('babymeas',[]),dn=ld('babymile',{}),bd=ld('babybirth','');
+function dshort(t){return new Date(t).toLocaleDateString(LC(),{day:'numeric',month:'numeric'})}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+var FOODS=['בטטה','גזר','דלעת','תפוח אדמה','אבוקדו','בננה','תפוח','אגס','ביצה','טחינה','בוטנים','יוגורט'],RX={ok:'👍',no:'😖',al:'⚠️'};
+var MSN=[['2 חודשים',['חיוך חברתי','עוקב אחרי עצם','מרים ראש על הבטן']],['4 חודשים',['צוחק בקול','ראש יציב','אוחז בחפץ','מתהפך']],['6 חודשים',['מתהפך לשני הצדדים','יושב עם תמיכה','מעביר חפץ מיד ליד','מגמגם']],['9 חודשים',['יושב לבד','זוחל או מתקדם','אחיזה באצבעות','מגיב לשם']],['12 חודשים',['עומד בתמיכה','צעד ראשון','מילה ראשונה','מנופף שלום']]];
+function addFood(n){n=n.trim();if(!n)return;var f={t:Date.now(),n:n,r:'ok'};fd.push(f);sv('babyfood',fd);rFood();
+  var set=function(r){return function(){f.r=r;sv('babyfood',fd);rFood();toast0()}};
+  tb([['😖',set('no')],['⚠️',set('al')]],function(){fd=fd.filter(function(y){return y!==f});sv('babyfood',fd);rFood()},9000)}
+function rFood(){
+  var seen={};fd.forEach(function(f){seen[f.n]=1});
+  var c=$('#fchips');c.innerHTML='';
+  FOODS.forEach(function(n){var b=mk('button','chip'+(seen[n]?' on':''),n);b.onclick=function(){addFood(n)};c.appendChild(b)});
+  $('#fcount').textContent='נטעמו '+Object.keys(seen).length+' מאכלים';
+  var L=$('#flog');L.innerHTML='';
+  if(!fd.length)L.appendChild(mk('div','empty','אין עדיין'));
+  fd.slice().reverse().forEach(function(f){
+    var r=mk('div','row'+(f.r==='al'?' al':''));r.appendChild(mk('span','t',dshort(f.t)));r.appendChild(mk('span','',f.n));
+    var x=mk('button','x',RX[f.r]);x.style.fontSize='24px';
+    x.onclick=function(){f.r=f.r==='ok'?'no':f.r==='no'?'al':'ok';sv('babyfood',fd);rFood()};
+    var d=mk('button','x','✕');d.style.marginInlineStart='0';
+    d.onclick=function(){if(confirm('למחוק?')){fd=fd.filter(function(y){return y!==f});sv('babyfood',fd);rFood()}};
+    r.appendChild(x);r.appendChild(d);L.appendChild(r)});
+}
+function age(){if(!bd)return '';var d=Math.floor((Date.now()-new Date(bd))/864e5);if(d<0)return '';return d<84?Math.floor(d/7)+' שבועות':Math.floor(d/30.4)+' חודשים'}
+function mtxt(m){return [m.w&&m.w+' ק״ג',m.l&&m.l+' ס״מ',m.h&&'ראש '+m.h].filter(Boolean).join(' · ')}
+function rDev(){
+  $('#bd').value=bd;$('#age').textContent=age();
+  var L=$('#mlog');L.innerHTML='';
+  ms.slice().reverse().forEach(function(m){
+    var r=mk('div','row');r.appendChild(mk('span','t',dshort(m.t)));r.appendChild(mk('span','',mtxt(m)));
+    var x=mk('button','x','✕');x.onclick=function(){if(confirm('למחוק?')){ms=ms.filter(function(y){return y!==m});sv('babymeas',ms);rDev()}};
+    r.appendChild(x);L.appendChild(r)});
+  var M=$('#mil');M.innerHTML='';
+  MSN.forEach(function(g){M.appendChild(mk('h2','',g[0]));var c=mk('div','chips');
+    g[1].forEach(function(n){var b=mk('button','chip'+(dn[n]?' on':''),(dn[n]?'✓ ':'')+n);
+      b.onclick=function(){if(dn[n])delete dn[n];else dn[n]=Date.now();sv('babymile',dn);rDev()};c.appendChild(b)});
+    M.appendChild(c)});
+}
+function extras(){var o=[];if(bd)o.push('','תאריך לידה: '+bd+(ga.w?' | נולד בשבוע '+ga.w+'+'+(ga.d||0):''));
+  if(fd.length){o.push('','== טעימות ==');fd.forEach(function(f){o.push(dshort(f.t)+'  '+f.n+' '+({ok:'👍',no:'😖',al:'⚠️ תגובה'})[f.r])})}
+  if(ms.length){o.push('','== מדידות ==');ms.forEach(function(m){o.push(dshort(m.t)+'  '+mtxt(m))})}
+  if(hl.length){o.push('','== בריאות ==');hl.forEach(function(x){o.push(dshort(x.t)+' '+hm(x.t)+'  '+htxt(x))})}
+  var k=Object.keys(dn);if(k.length){o.push('','== אבני דרך ==');k.forEach(function(n){o.push(dshort(dn[n])+'  '+n)})}
+  o.push('','(השורה הבאה נועדה לייבוא, לא למחוק)','#DATA:'+pack());return o}
+$('#fadd').onclick=function(){var i=$('#fin');addFood(i.value);i.value=''};
+$('#fin').onkeydown=function(e){if(e.key==='Enter'){addFood(this.value);this.value=''}};
+$('#bd').onchange=function(){bd=this.value;sv('babybirth',bd);rDev();rLeaps()};
+$('#msave').onclick=function(){var p=function(id){return parseFloat(String($(id).value).replace(',','.'))||null};
+  var m={t:Date.now(),w:p('#mw'),l:p('#ml'),h:p('#mh')};if(!m.w&&!m.l&&!m.h)return;
+  ms.push(m);sv('babymeas',ms);['#mw','#ml','#mh'].forEach(function(s){$(s).value=''});rDev()};
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+  ['p1','p2','p3','p4','p5'].forEach(function(p){$('#'+p).hidden=p!==b.dataset.p});expire();window.scrollTo(0,0)}});
+var nm=ld('babyname','');
+function pack(){return btoa(unescape(encodeURIComponent(JSON.stringify({v:1,name:nm,bd:bd,ga:ga,hl:hl,ev:ev,fd:fd,ms:ms,dn:dn}))))}
+function doImport(txt){var m=txt.match(/#DATA:(\S+)/),msg=$('#imsg');
+  if(!m){msg.textContent='לא נמצא מידע לייבוא';return}
+  try{var d=JSON.parse(decodeURIComponent(escape(atob(m[1])))),n=0,ids={},fk={},mt={};
+    ev.forEach(function(e){ids[e.id]=1});(d.ev||[]).forEach(function(e){if(!ids[e.id]){ev.push(e);n++}});ev.sort(function(a,b){return a.t-b.t});
+    fd.forEach(function(f){fk[f.t+f.n]=1});(d.fd||[]).forEach(function(f){if(!fk[f.t+f.n]){fd.push(f);n++}});fd.sort(function(a,b){return a.t-b.t});
+    ms.forEach(function(x){mt[x.t]=1});(d.ms||[]).forEach(function(x){if(!mt[x.t]){ms.push(x);n++}});ms.sort(function(a,b){return a.t-b.t});
+    var hk={};hl.forEach(function(x){hk[x.id]=1});(d.hl||[]).forEach(function(x){if(!hk[x.id]){hl.push(x);n++}});hl.sort(function(a,b){return a.t-b.t});sv('babyhealth',hl);
+    Object.keys(d.dn||{}).forEach(function(k){if(!dn[k])dn[k]=d.dn[k]});
+    if(!nm&&d.name)nm=d.name;if(!bd&&d.bd)bd=d.bd;if(!ga.w&&d.ga){ga=d.ga;sv('babyga',ga)}
+    save();sv('babyfood',fd);sv('babymeas',ms);sv('babymile',dn);sv('babyname',nm);sv('babybirth',bd);
+    $('#nm').value=nm;render();rFood();rDev();rSet();rHealth();msg.textContent='יובאו '+n+' רישומים ✓';
+  }catch(e){msg.textContent='הקובץ לא תקין'}}
+$('#nm').value=nm;$('#nm').oninput=function(){nm=this.value;sv('babyname',nm)};
+$('#imBtn').onclick=function(){$('#imsg').textContent='';$('#itxt').value='';$('#imodal').className='on'};
+$('#icl').onclick=function(){$('#imodal').className=''};
+$('#imodal').onclick=function(e){if(e.target===this)this.className=''};
+$('#igo').onclick=function(){doImport($('#itxt').value)};
+$('#ifile').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){doImport(String(r.result))};r.readAsText(f);this.value=''};
+var ga=ld('babyga',{w:'',d:''});
+var LEAPS=[['תחושות משתנות',5,1],['דפוסים',8,1],['מעברים חלקים',12,1],['אירועים',19,4],['יחסים',26,5],['קטגוריות',37,5],['רצפים',46,5],['תכניות',55,5]];
+function rLeaps(){
+  var A=$('#agebox'),T=$('#leaps');A.innerHTML='';T.innerHTML='';A.style.display=bd?'':'none';
+  if(!bd){T.innerHTML='<tr><td>מלאו תאריך לידה</td></tr>';return}
+  var b=new Date(bd+'T12:00:00'),g=ga.w?(+ga.w*7+(+ga.d||0)):280;if(g<161||g>308)g=280;
+  var due=new Date(b.getTime()+(280-g)*864e5),now=Date.now(),W=6048e5;
+  var wk=function(a){return Math.max(0,Math.floor((now-a.getTime())/W))};
+  var h='<span>'+wk(b)+'<small>גיל בפועל (שבועות)</small></span>';
+  if(g<259)h+='<span>'+wk(due)+'<small>גיל מתוקן (שבועות)</small></span>';
+  A.innerHTML=h;
+  var rows='<tr><th>קפיצה</th><th>שבוע</th><th>תאריכים</th><th></th></tr>';
+  LEAPS.forEach(function(L,i){var s=due.getTime()+L[1]*W,e=s+L[2]*W,st=now>e?'past':now>=s?'now':'';
+    var txt=st==='past'?'✓':st==='now'?'⚡ עכשיו':'בעוד '+Math.ceil((s-now)/W)+' ש׳';
+    rows+='<tr class="'+st+'"><td>'+(i+1)+'. '+L[0]+' <button class="inf" data-i="'+i+'" data-d="'+dshort(s)+'–'+dshort(e)+'" aria-label="מידע">i</button></td><td>'+L[1]+'</td><td>'+dshort(s)+'–'+dshort(e)+'</td><td>'+txt+'</td></tr>'});
+  T.innerHTML=rows}
+function rSet(){$('#gw').value=ga.w||'';$('#gd').value=ga.d||'';rLeaps()}
+$('#gw').oninput=function(){ga.w=this.value;sv('babyga',ga);rLeaps()};
+$('#gd').oninput=function(){ga.d=this.value;sv('babyga',ga);rLeaps()};
+var LINFO=[
+['התינוק מתחיל לחוות את החישות בצורה חדה יותר: אורות, קולות, מגע וריחות.',['בכי יותר ורגישות לגירויים','רצון להיות בידיים והרבה מגע','האכלות בתדירות גבוהה יותר ושינה קלה יותר'],'מגע גוף לגוף, סביבה רגועה ומעט גירויים.'],
+['מזהה דפוסים פשוטים: צורות, צלילים ותנועות של הידיים והרגליים.',['בוהה בידיים ובדוגמאות','דביקות ושינה מופרעת','התעניינות בצעצועים של ניגודיות גבוהה'],'צעצועים בשחור-לבן, שיחה ושירה עם התינוק.'],
+['תנועות וקולות נעשים חלקים ורציפים יותר, והתינוק שולט טוב יותר בגוף ובקול.',['הקפיצה הקצרה ביותר, בדרך כלל כשבוע','בכי ורצון לתשומת לב','עוקב בעיניים אחרי תנועה רציפה ומשמיע קולות מגוונים'],'זמן בטן, משחק עם הידיים ושיחה.'],
+['מבין רצפים קצרים של תנועה: מושיט יד, מתגלגל, משחק בחפצים ומבין שדברים קורים ברצף.',['תקופת רוגז ארוכה יותר, לפעמים כמה שבועות','דביקות, שינה גרועה וירידה זמנית בתיאבון','הרבה חיפוש והשוואה של חפצים'],'משחקי חפצים, שגרת שינה קבועה וסבלנות.'],
+['מבין מרחק ויחסים בין אנשים וחפצים, ובאותו זמן מתחילה חרדת פרידה.',['בכי כשהאמא מתרחקת','דביקות ופחד מזרים','שינה והאכלה משתנות'],'משחקי קוקו, פרידות קצרות ובטוחות והרגעה בחזרה.'],
+['מתחיל לסווג: כלבים, כדורים, אוכל, ובוחן חפצים לפי תכונותיהם.',['רוגז ועקשנות','התנגדות להחלפת טיטול ולהלבשה','שינוי בתיאבון ובשינה'],'משחקי מיון, הצגת חפצים מאותה קטגוריה וסבלנות.'],
+['מבין שרשראות של פעולות: בנייה, הכנסת חפץ לתוך חפץ וחיקוי פעולות יומיומיות.',['תסכול ודרישות','תקופת רוגז ודביקות','ניסיונות עמידה והליכה במקביל'],'קוביות, קופסאות ומשחקי חיקוי.'],
+['מתחיל להבין תכניות: רוצה לעשות משהו מסוים ומתחיל להיות עצמאי.',['התפרצויות קטנות ועקשנות','התנגדות ודביקות','רצון לבחור ולעשות לבד'],'אפשרויות בחירה פשוטות וגבולות רגועים ועקביים.']];
+$('#leaps').onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;
+  var i=+b.dataset.i,L=LEAPS[i],I=LINFO[i];
+  $('#lt').textContent=(i+1)+'. '+L[0];$('#lw').textContent='שבוע '+L[1]+(b.dataset.d?' · '+b.dataset.d:'');
+  $('#lb').innerHTML='<p>'+I[0]+'</p><b>מה צפוי</b><ul>'+I[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><b>מה עוזר</b><p>'+I[2]+'</p><p style="color:var(--mu);font-size:13px">מידע כללי לפי המודל, לא אבחון. חום, הקאות, סירוב לאכול או דאגה: לפנות לאחות או לרופא.</p>';
+  $('#lmodal').className='on'};
+$('#lcl').onclick=function(){$('#lmodal').className=''};
+$('#lmodal').onclick=function(e){if(e.target===this)this.className=''};
+var hl=ld('babyhealth',[]),tmeth=ld('babytm','ax');
+var METH={ax:'בית שחי',ear:'אוזן',fh:'מצח',re:'פי הטבעת'};
+var SYM=[['🤧','נזלת'],['😷','שיעול'],['🤮','הקאה'],['💦','שלשול'],['🪨','עצירות'],['🔴','פריחה'],['😭','בכי מוגבר'],['🙅','סירוב לאכול'],['😴','ישנוני במיוחד'],['💧','עיניים מדמיעות']];
+function htxt(x){return x.k==='tmp'?'חום '+x.v+'° ('+METH[x.m]+')':x.n}
+function tcls(v){return v>=38?'hi':(v>=37.5||v<36)?'wa':'ok'}
+function tword(v){return v>=38?'חום':v>=37.5?'מעט גבוה':v<36?'נמוך':'תקין'}
+function addHl(x){x.id=Date.now()+Math.random();x.t=Date.now();hl.push(x);sv('babyhealth',hl);rHealth();
+  tb([],function(){hl=hl.filter(function(y){return y!==x});sv('babyhealth',hl);rHealth()},5000)}
+function rHealth(){
+  var tm=$('#tm');tm.innerHTML='';
+  Object.keys(METH).forEach(function(k){var b=mk('button','chip'+(k===tmeth?' on':''),METH[k]);b.onclick=function(){tmeth=k;sv('babytm',k);rHealth()};tm.appendChild(b)});
+  var sy=$('#sy');sy.innerHTML='';
+  SYM.forEach(function(s){var b=mk('button','chip',s[0]+' '+s[1]);b.onclick=function(){addHl({k:'sym',n:s[1]})};sy.appendChild(b)});
+  var lt=hl.filter(function(x){return x.k==='tmp'}).pop(),R=$('#tres'),W=$('#twarn');R.className='';R.textContent='';W.innerHTML='';
+  if(lt){R.className='tr '+tcls(lt.v);R.textContent=lt.v+'° · '+tword(lt.v)+' · '+METH[lt.m]+' · '+ago(lt.t);
+    if(lt.v>=38){var days=bd?(Date.now()-new Date(bd+'T12:00:00'))/864e5:null;
+      W.appendChild(mk('div','empty',(days===null||days<90)?'תינוק מתחת לגיל 3 חודשים עם חום 38° ומעלה: לפנות מיד לרופא או למיון.':'חום 38° ומעלה: מומלץ להתייעץ עם רופא, ומיד אם התינוק רדום, מסרב לאכול או מתקשה לנשום.'))}}
+  var L=$('#hlog');L.innerHTML='';
+  if(!hl.length)L.appendChild(mk('div','empty','אין עדיין'));
+  hl.slice().sort(function(a,b){return b.t-a.t}).slice(0,40).forEach(function(x){
+    var r=mk('div','row'+(x.k==='tmp'&&x.v>=38?' al':'')),t=mk('span','t',dshort(x.t)+' '+hm(x.t));t.style.minWidth='84px';
+    r.appendChild(t);r.appendChild(mk('span','',(x.k==='tmp'?'🌡️ ':'')+htxt(x)));
+    var d=mk('button','x','✕');d.onclick=function(){if(confirm('למחוק?')){hl=hl.filter(function(y){return y!==x});sv('babyhealth',hl);rHealth()}};
+    r.appendChild(d);L.appendChild(r)});
+}
+$('#tsave').onclick=function(){var v=parseFloat(String($('#tv').value).replace(',','.'));if(!(v>30&&v<43))return;addHl({k:'tmp',v:Math.round(v*10)/10,m:tmeth});$('#tv').value=''};
+$('#tv').onkeydown=function(e){if(e.key==='Enter')$('#tsave').onclick()};
+$('#sadd').onclick=function(){var s=$('#sin').value.trim();if(!s)return;addHl({k:'sym',n:s});$('#sin').value=''};
+document.addEventListener('visibilitychange',function(){if(document.hidden)fl()});window.addEventListener('pagehide',fl);
+var LANG=ld('babylang','he'),LI={en:0,zh:1,hi:2,es:3,ar:4},OR=new WeakMap();
+function LC(){return {he:'he-IL',en:'en-US',zh:'zh-CN',hi:'hi-IN',es:'es-ES',ar:'ar-u-nu-latn'}[LANG]||'he-IL'}
+var D={
+'יומן':['Log','日志','लॉग','Diario','السجل'],'אוכל':['Food','辅食','खाना','Comida','الطعام'],'התפתחות':['Growth','发育','विकास','Desarrollo','النمو'],'קפיצות':['Leaps','飞跃期','छलांग','Saltos','القفزات'],'בריאות':['Health','健康','स्वास्थ्य','Salud','الصحة'],
+'ייצוא':['Export','导出','निर्यात','Exportar','تصدير'],'ייבוא':['Import','导入','आयात','Importar','استيراد'],'שם התינוק':['Baby name','宝宝姓名','बच्चे का नाम','Nombre del bebé','اسم الطفل'],
+'האכלה':['Feeding','喂养','आहार','Alimentación','الرضاعة'],'טיטול':['Diaper','尿布','डायपर','Pañal','الحفاض'],'שינה':['Sleep','睡眠','नींद','Sueño','النوم'],'עוד':['More','更多','और','Más','المزيد'],'היום':['Today','今天','आज','Hoy','اليوم'],
+'שמאל':['Left','左','बायां','Izq.','يسار'],'ימין':['Right','右','दायां','Der.','يمين'],'הנקה':['Nursing','母乳','स्तनपान','Lactancia','رضاعة'],'בקבוק':['Bottle','奶瓶','बोतल','Biberón','زجاجة'],'שאיבה':['Pumping','吸奶','पंपिंग','Extracción','شفط'],
+'פיפי':['Pee','小便','पेशाब','Pipí','بول'],'קקי':['Poop','大便','पॉटी','Caca','براز'],'וקקי':['& poop','和大便','और पॉटी','y caca','وبراز'],'שניהם':['Both','都有','दोनों','Ambos','كلاهما'],'ויטמין D':['Vitamin D','维生素D','विटामिन D','Vitamina D','فيتامين D'],'ברזל':['Iron','铁剂','आयरन','Hierro','حديد'],'תרופה':['Medicine','药物','दवा','Medicina','دواء'],'נרדם':['Fell asleep','入睡','सो गया','Se durmió','نام'],'התעורר':['Woke up','醒来','जागा','Despertó','استيقظ'],'האכלות':['Feeds','喂养次数','आहार','Tomas','الرضعات'],
+'נשמר':['Saved','已保存','सहेजा','Guardado','تم الحفظ'],'בטל':['Undo','撤销','पूर्ववत','Deshacer','تراجع'],'שמור':['Save','保存','सहेजें','Guardar','حفظ'],'שם התרופה':['Medicine name','药名','दवा का नाम','Nombre del medicamento','اسم الدواء'],'כמות אחרת (מ״ל)':['Other amount (ml)','其他量 (毫升)','अन्य मात्रा (मिली)','Otra cantidad (ml)','كمية أخرى (مل)'],
+'מ״ל':['ml','毫升','मिली','ml','مل'],'ק״ג':['kg','公斤','किग्रा','kg','كغ'],'ס״מ':['cm','厘米','सेमी','cm','سم'],'ש׳':['h','小时','घं','h','س'],'דק׳':['min','分钟','मिनट','min','د'],'עכשיו':['now','现在','अभी','ahora','الآن'],'אין עדיין':['None yet','暂无','अभी कुछ नहीं','Aún nada','لا شيء بعد'],'למחוק?':['Delete?','删除？','हटाएं?','¿Eliminar?','حذف؟'],
+'יום':['Day','1天','दिन','Día','يوم'],'ימים':['days','天','दिन','días','أيام'],'שבוע':['Week','周','सप्ताह','Semana','أسبوع'],'הכל':['All','全部','सब','Todo','الكل'],'העתקה':['Copy','复制','कॉपी','Copiar','نسخ'],'סגירה':['Close','关闭','बंद करें','Cerrar','إغلاق'],'הועתק':['Copied','已复制','कॉपी हुआ','Copiado','تم النسخ'],
+'בחירת קובץ':['Choose file','选择文件','फ़ाइल चुनें','Elegir archivo','اختيار ملف'],'או הדביקו כאן את הטקסט':['Or paste the text here','或在此粘贴文本','या यहाँ टेक्स्ट पेस्ट करें','O pega el texto aquí','أو الصق النص هنا'],'לא נמצא מידע לייבוא':['No data found to import','未找到可导入的数据','आयात के लिए डेटा नहीं मिला','No se encontraron datos','لم يتم العثور على بيانات'],'הקובץ לא תקין':['Invalid file','文件无效','फ़ाइल अमान्य','Archivo no válido','الملف غير صالح'],'יובאו':['Imported','已导入','आयात किए','Importados','تم استيراد'],'רישומים':['entries','条记录','प्रविष्टियाँ','registros','سجلات'],
+'טעימה חדשה':['New tasting','新尝试','नया स्वाद','Nueva prueba','تجربة جديدة'],'מאכל אחר':['Other food','其他食物','अन्य खाना','Otro alimento','طعام آخر'],'הוסף':['Add','添加','जोड़ें','Añadir','إضافة'],'נטעמו':['Tried','已尝试','चखे','Probados','تمت تجربة'],'מאכלים':['foods','种食物','खाद्य','alimentos','أطعمة'],
+'בטטה':['Sweet potato','红薇','शकरकंद','Batata','بطاطا حلوة'],'גזר':['Carrot','胡萝卜','गाजर','Zanahoria','جزر'],'דלעת':['Pumpkin','南瓜','कद्दू','Calabaza','يقطين'],'תפוח אדמה':['Potato','土豆','आलू','Patata','بطاطس'],'אבוקדו':['Avocado','牛油果','एवोकाडो','Aguacate','أفوكادو'],'בננה':['Banana','香蕉','केला','Plátano','موز'],'תפוח':['Apple','苹果','सेब','Manzana','تفاح'],'אגס':['Pear','梨','नाशपाती','Pera','كمثرى'],'ביצה':['Egg','鸡蛋','अंडा','Huevo','بيض'],'טחינה':['Tahini','芝麻酱','ताहिनी','Tahini','طحينة'],'בוטנים':['Peanuts','花生','मूंगफली','Cacahuetes','فول سوداني'],'יוגורט':['Yogurt','酸奶','दही','Yogur','زبادي'],
+'מדידה חדשה':['New measurement','新测量','नया माप','Nueva medición','قياس جديد'],'משקל':['Weight','体重','वजन','Peso','الوزن'],'אורך':['Length','身长','लंबाई','Longitud','الطول'],'היקף ראש':['Head circ.','头围','सिर का घेरा','Perím. cefálico','محيط الرأس'],'ראש':['Head','头','सिर','Cabeza','الرأس'],'שמור מדידה':['Save measurement','保存测量','माप सहेजें','Guardar medición','حفظ القياس'],'אבני דרך':['Milestones','里程碑','मील के पत्थर','Hitos','المحطات'],
+'תאריך לידה':['Birth date','出生日期','जन्म तिथि','Fecha de nacimiento','تاريخ الولادة'],'נולד בשבוע הריון':['Born at gestational week','出生孕周','जन्म के समय गर्भावस्था सप्ताह','Nacido en la semana','وُلد في أسبوع الحمل'],'יום (0-6)':['Day (0-6)','天 (0-6)','दिन (0-6)','Día (0-6)','يوم (0-6)'],'גיל בפועל (שבועות)':['Actual age (weeks)','实际周龄','वास्तविक आयु (सप्ताह)','Edad real (semanas)','العمر الفعلي (أسابيع)'],'גיל מתוקן (שבועות)':['Corrected age (weeks)','矫正周龄','सुधारी आयु (सप्ताह)','Edad corregida (semanas)','العمر المصحح (أسابيع)'],'קפיצות התפתחות':['Developmental leaps','发育飞跃期','विकासात्मक छलांग','Saltos del desarrollo','قفزات النمو'],'קפיצה':['Leap','飞跃期','छलांग','Salto','قفزة'],'תאריכים':['Dates','日期','तिथियाँ','Fechas','التواريخ'],'שבועות':['weeks','周','सप्ताह','semanas','أسابيع'],'חודשים':['months','个月','महीने','meses','أشهر'],'מלאו תאריך לידה':['Enter birth date','请填写出生日期','जन्म तिथि भरें','Ingresa la fecha de nacimiento','أدخل تاريخ الولادة'],
+'תחושות משתנות':['Changing Sensations','感官变化','बदलती संवेदनाएँ','Sensaciones cambiantes','حواس متغيرة'],'דפוסים':['Patterns','模式','पैटर्न','Patrones','الأنماط'],'מעברים חלקים':['Smooth Transitions','平滑过渡','सहज बदलाव','Transiciones suaves','انتقالات سلسة'],'אירועים':['Events','事件','घटनाएँ','Eventos','الأحداث'],'יחסים':['Relationships','关系','रिश्ते','Relaciones','العلاقات'],'קטגוריות':['Categories','分类','श्रेणियाँ','Categorías','الفئات'],'רצפים':['Sequences','序列','क्रम','Secuencias','التسلسلات'],'תכניות':['Programs','计划','योजनाएँ','Programas','البرامج'],'מה צפוי':['What to expect','预期表现','क्या उम्मीद करें','Qué esperar','ما المتوقع'],'מה עוזר':['What helps','怎么帮助','क्या मदद करता है','Qué ayuda','ما يساعد'],
+'חום':['Fever','发热','बुखार','Fiebre','حمى'],'בית שחי':['Armpit','腋下','बगल','Axila','الإبط'],'אוזן':['Ear','耳温','कान','Oído','الأذن'],'מצח':['Forehead','额温','माथा','Frente','الجبهة'],'פי הטבעת':['Rectal','肛温','मलाशय','Rectal','شرجي'],'תקין':['Normal','正常','सामान्य','Normal','طبيعي'],'מעט גבוה':['Slightly high','略高','थोड़ा अधिक','Algo alta','مرتفعة قليلاً'],'נמוך':['Low','偏低','कम','Baja','منخفضة'],
+'תסמינים':['Symptoms','症状','लक्षण','Síntomas','الأعراض'],'תסמין אחר':['Other symptom','其他症状','अन्य लक्षण','Otro síntoma','عَرَض آخر'],'נזלת':['Runny nose','流鼻涕','नाक बहना','Mocos','سيلان الأنف'],'שיעול':['Cough','咳嗽','खांसी','Tos','سعال'],'הקאה':['Vomiting','呕吐','उल्टी','Vómito','قيء'],'שלשול':['Diarrhea','腹泻','दस्त','Diarrea','إسهال'],'עצירות':['Constipation','便秘','कब्ज़','Estreñimiento','إمساك'],'פריחה':['Rash','皮疹','चकत्ते','Sarpullido','طفح جلدي'],'בכי מוגבר':['More crying','哭闹增多','ज्यादा रोना','Más llanto','بكاء متزايد'],'סירוב לאכול':['Refusing to eat','拒食','खाने से इनकार','Rechaza comer','يرفض الأكل'],'ישנוני במיוחד':['Very drowsy','非常嗜睡','बहुत सुस्त','Muy somnoliento','نعسان جداً'],'עיניים מדמיעות':['Watery eyes','流泪','आँखों से पानी','Ojos llorosos','عيون دامعة'],'רישומים':['entries','条记录','प्रविष्टियाँ','registros','سجلات'],
+'תינוק מתחת לגיל 3 חודשים עם חום 38° ומעלה: לפנות מיד לרופא או למיון.':['Baby under 3 months with a fever of 38° or higher: seek a doctor or emergency care immediately.','3个月以下婴儿体温38°或以上：请立即就医或前往急诊。','3 महीने से छोटे शिशु को 38° या अधिक बुखार: तुरंत डॉक्टर या आपातकालीन सेवा से संपर्क करें।','Bebé menor de 3 meses con fiebre de 38° o más: acude de inmediato al médico o a urgencias.','رضيع أقل من 3 أشهر مع حرارة 38° أو أكثر: راجع الطبيب أو الطوارئ فوراً.'],
+'חום 38° ומעלה: מומלץ להתייעץ עם רופא, ומיד אם התינוק רדום, מסרב לאכול או מתקשה לנשום.':['Fever of 38° or higher: consult a doctor, and immediately if the baby is lethargic, refuses to eat, or has trouble breathing.','体温38°或以上：建议咨询医生；如果宝宝精神萎靡、拒绝进食或呼吸困难，请立即就医。','38° या अधिक बुखार: डॉक्टर से सलाह लें, और शिशु सुस्त हो, खाने से मना करे या सांस लेने में दिक्कत हो तो तुरंत।','Fiebre de 38° o más: consulta al médico, y de inmediato si el bebé está decaído, rechaza comer o le cuesta respirar.','حرارة 38° أو أكثر: يُنصح باستشارة الطبيب، وفوراً إذا كان الطفل خاملاً أو يرفض الأكل أو يجد صعوبة في التنفس.'],
+'יומן תינוק':['Baby log','宝宝日志','बच्चे का लॉग','Diario del bebé','سجل الطفل'],'סיכום':['Summary','汇总','सारांश','Resumen','الملخص'],'טעימות':['Tastings','尝试记录','स्वाद','Pruebas','التجارب'],'מדידות':['Measurements','测量','माप','Mediciones','القياسات'],'נולד בשבוע':['Born at week','出生孕周','जन्म सप्ताह','Nacido en la semana','وُلد في الأسبوع'],'השורה הבאה נועדה לייבוא':['The next line is for import','下一行用于导入','अगली पंक्ति आयात के लिए है','La siguiente línea es para importar','السطر التالي للاستيراد'],'לא למחוק':['do not delete','请勿删除','मिटाएँ नहीं','no borrar','لا تحذفه']
+};
+var AGO=['{} ago','{}前','{} पहले','hace {}','منذ {}'],INN=['in {}','{}后','{} में','en {}','بعد {}'];
+function trc(c,i){
+  if(D[c])return D[c][i];
+  if(c.indexOf(' · ')>-1)return c.split(' · ').map(tr).join(' · ');
+  var a=c.match(/^(?:(.+) )?(לפני|בעוד) (.+)$/);
+  if(a){var h=a[1]?trc(a[1],i):'',x=trc(a[3],i);if(h===null||x===null)return null;return (h?h+' ':'')+(a[2]==='לפני'?AGO:INN)[i].replace('{}',x)}
+  var w=c.split(' '),o=[],j=0,n,f,ph;
+  while(j<w.length){f=false;for(n=Math.min(3,w.length-j);n>0;n--){ph=w.slice(j,j+n).join(' ');if(D[ph]){o.push(D[ph][i]);j+=n;f=true;break}}
+    if(!f){if(/[א-ת]/.test(w[j]))return null;o.push(w[j]);j++}}
+  return o.join(' ');
+}
+function tr(s){
+  if(LANG==='he'||!/[א-ת]/.test(s))return s;
+  var i=LI[LANG],t0=s.trim();if(D[t0])return s.replace(t0,D[t0][i]);
+  var m=s.match(/^([^א-ת׳״]*)([^]*?)([^א-ת׳״]*)$/),r=trc(m[2],i);
+  return r===null?s:m[1]+r+m[3];
+}
+function xtxt(s){if(LANG==='he')return s;var i=LI[LANG];return s.replace(/[א-ת׳״]+(?: [א-ת׳״]+)*/g,function(r){var t=trc(r,i);return t===null?r:t})}
+function xt(n){var p=n.parentNode;if(!p||p.nodeName==='TEXTAREA'||p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||(p.closest&&p.closest('[data-nt]')))return;
+  var r=OR.get(n);if(!r||n.data!==r.t)r={h:n.data,t:n.data};var t=tr(r.h);r.t=t;OR.set(n,r);if(n.data!==t)n.data=t}
+function xa(e){['placeholder','aria-label'].forEach(function(a){var v=e.getAttribute&&e.getAttribute(a);if(v===null)return;var k='_o'+a,r=e[k];if(!r||v!==r.t)r={h:v,t:v};r.t=tr(r.h);e[k]=r;if(v!==r.t)e.setAttribute(a,r.t)})}
+function xtree(root){if(root.nodeType===3){xt(root);return}if(root.nodeType!==1)return;xa(root);var w=document.createTreeWalker(root,5),x;while((x=w.nextNode())){if(x.nodeType===3)xt(x);else xa(x)}}
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='childList')m.addedNodes.forEach(xtree);else if(m.type==='characterData')xt(m.target);else xa(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label']});
+var _cf=window.confirm;window.confirm=function(m){return _cf.call(window,tr(m))};
+var LN=[['he','עברית'],['en','English'],['zh','中文'],['hi','हिन्दी'],['es','Español'],['ar','العربية']];
+function setLang(l){LANG=l;sv('babylang',l);var de=document.documentElement;de.lang=l;de.dir=(l==='he'||l==='ar')?'rtl':'ltr';
+  var c=$('#langs');c.innerHTML='';LN.forEach(function(x){var b=mk('button','chip'+(x[0]===l?' on':''),x[1]);b.onclick=function(){setLang(x[0])};c.appendChild(b)});
+  xtree(document.body);render();rFood();rDev();rSet();rHealth()}
+rFood();rDev();rSet();rHealth();
+render();setInterval(function(){render();rHealth()},30000);
+setLang(LANG);
+</script>
+</body>
+</html>
