@@ -1,0 +1,20 @@
+{
+  "name": "יומן תינוק",
+  "short_name": "יומן תינוק",
+  "description": "תיעוד מהיר של טיפול בתינוק: האכלה, טיטול, שינה, בריאות והתפתחות. הנתונים נשמרים רק במכשיר.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14161c",
+  "theme_color": "#14161c",
+  "categories": ["health", "lifestyle"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

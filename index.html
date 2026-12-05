@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>יומן תינוק</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f1ea" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="יומן תינוק">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#14161c;--card:#1f232c;--tx:#f3eee6;--mu:#a3a9b6;--ln:#2c313c;--feed:#33476e;--dia:#6b4f36;--slp:#4b3f73;--oth:#37604f;--ac:#f0c27e;--ink:#14161c}
 @media (prefers-color-scheme:light){:root{--bg:#f6f1ea;--card:#fffdf9;--tx:#262320;--mu:#6c6660;--ln:#e3dacd;--feed:#c9d6f0;--dia:#f0d9bf;--slp:#d9d0f2;--oth:#cfe8db;--ac:#b9772a;--ink:#fff}}
@@ -54,10 +63,10 @@ input{font:inherit;font-size:17px;background:var(--bg);color:var(--tx);border:1p
 section[hidden]{display:none}
 .top{flex-wrap:wrap;gap:8px}.top h1{display:none}
 .nm{flex:1 1 150px;font-size:22px;font-weight:700}
-.top .ex{padding:10px 12px}.ex.s2{background:var(--card);color:var(--tx)}
+.top .ex{padding:13px 14px}.ex.s2{background:var(--card);color:var(--tx)}
 #imodal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:5}
 #imodal.on{display:flex}
-.tabs button{font-size:14px;padding:12px 2px}
+.tabs button{font-size:14px;padding:14px 2px}
 #leaps{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:15px}
 #leaps td,#leaps th{padding:10px 8px;text-align:start;background:var(--card)}
 #leaps th{background:none;color:var(--mu);font-weight:600;font-size:13px;padding:0 8px}
@@ -68,6 +77,8 @@ section[hidden]{display:none}
 .tr{border-radius:16px;padding:12px 14px;margin-top:10px;font-weight:700;font-size:18px}
 .tr.ok{background:var(--oth)}.tr.wa{background:var(--dia)}.tr.hi{background:#a8342f;color:#fff}
 #twarn .empty{font-weight:700;color:var(--tx);background:var(--card);border-radius:14px;margin-top:8px;text-align:start}
+.note{color:var(--mu);font-size:13px;text-align:center;margin:6px 4px 0;line-height:1.4}
+.dn{width:3.3em;text-align:center;padding:6px 2px;font-size:17px}
 .langs .chip{padding:6px 12px;font-size:14px}
 .ti{font:inherit;font-size:17px;font-variant-numeric:tabular-nums;color:var(--mu);background:none;border:0;border-bottom:1px dashed var(--mu);border-radius:0;padding:2px 0;width:5.2em;direction:ltr;text-align:center}
 .inf{width:32px;height:32px;border-radius:50%;background:none;border:1.5px solid currentColor;font:italic 700 15px Georgia,serif;margin-inline-start:6px;padding:0;color:inherit;vertical-align:middle;opacity:.85}
@@ -81,6 +92,7 @@ section[hidden]{display:none}
 <main>
   <div class="chips langs" id="langs" data-nt style="margin-bottom:8px"></div>
   <div class="top"><h1>👶 יומן</h1><input id="nm" class="nm" placeholder="👶 שם התינוק" maxlength="40"><button class="ex" id="exBtn">ייצוא</button><button class="ex s2" id="imBtn">ייבוא</button></div>
+  <div class="note">הנתונים נשמרים רק במכשיר הזה. ניקוי נתוני דפדפן ימחק אותם, לכן כדאי לייצא מדי פעם.</div>
   <div class="tabs" id="tabs"><button data-p="p1" class="on">יומן</button><button data-p="p2">אוכל</button><button data-p="p3">התפתחות</button><button data-p="p4">קפיצות</button><button data-p="p5">בריאות</button></div>
   <section id="p1">
   <div class="sum" id="sum"></div>
@@ -146,7 +158,7 @@ section[hidden]{display:none}
   <h2>רישומים</h2><div id="hlog"></div>
   <div class="empty">מידע כללי בלבד, לא תחליף לרופא. תינוק מתחת לגיל 3 חודשים עם חום 38° ומעלה: לפנות מיד לרופא.</div>
 </section>
-<footer>הנתונים נשמרים רק במכשיר הזה. ניקוי נתוני דפדפן ימחק אותם, לכן כדאי לייצא מדי פעם.</footer>
+
 </main>
 
 <div id="toast"></div>
@@ -238,13 +250,18 @@ function render(){
   var sb=$('#sleepBtn');
   if(sleepStart){sb.innerHTML='<span class="i">☀️</span>התעורר · '+dur(Math.floor((Date.now()-sleepStart)/60000))}
   else{var ls=ev.filter(function(e){return e.k==='sl'}).pop();sb.innerHTML='<span class="i">😴</span>נרדם'+(ls?'<small>התעורר '+ago(ls.t+(ls.v||0)*60000)+'</small>':'')}
-  var L=$('#log');if(document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('ti'))return;L.innerHTML='';
+  var L=$('#log');if(window._sk){window._sk=0;return}if(document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('ti')||document.activeElement.classList.contains('dn'))return;L.innerHTML='';
   if(!td.length){L.innerHTML='<div class="empty">אין עדיין</div>'}
   td.slice().sort(function(a,b){return b.t-a.t}).forEach(function(e){
     var r=document.createElement('div');r.className='row';
     r.innerHTML='<input type="time" class="ti" value="'+hm(e.t)+'"><span>'+T[e.k][0]+'</span><span>'+label(e)+'</span>';
     var x=document.createElement('button');x.className='x';x.textContent='✕';x.setAttribute('aria-label','מחיקה');
     x.onclick=function(){if(confirm('למחוק?')){ev=ev.filter(function(y){return y.id!==e.id});save();render()}};
+    if(e.k==='sl'){var sp=r.children[2],hi=document.createElement('input'),mi=document.createElement('input'),sv0=e.v||0;
+      hi.type=mi.type='number';hi.className=mi.className='dn';hi.min=mi.min=0;hi.max=23;mi.max=59;hi.inputMode=mi.inputMode='numeric';
+      hi.value=Math.floor(sv0/60);mi.value=sv0%60;
+      sp.textContent='שינה ';var wr=document.createElement('span');wr.style.cssText='direction:ltr;unicode-bidi:isolate;display:inline-block';wr.appendChild(hi);wr.appendChild(document.createTextNode(' : '));wr.appendChild(mi);sp.appendChild(wr);
+      hi.onchange=mi.onchange=function(){var m=(+hi.value||0)*60+(+mi.value||0);if(m>=1&&m<=1440){e.v=m;save()}else{hi.value=Math.floor((e.v||0)/60);mi.value=(e.v||0)%60}window._sk=1;render()}}
     var ti=r.querySelector('.ti');ti.onchange=function(){var p=ti.value.split(':');if(p.length<2)return;var d=new Date(e.t);d.setHours(+p[0],+p[1],0,0);e.t=d.getTime();ev.sort(function(a,b){return a.t-b.t});save();render()};r.appendChild(x);L.appendChild(r);
   });
 }
@@ -396,7 +413,7 @@ $('#lmodal').onclick=function(e){if(e.target===this)this.className=''};
 var hl=ld('babyhealth',[]),tmeth=ld('babytm','ax');
 var METH={ax:'בית שחי',ear:'אוזן',fh:'מצח',re:'פי הטבעת'};
 var SYM=[['🤧','נזלת'],['😷','שיעול'],['🤮','הקאה'],['💦','שלשול'],['🪨','עצירות'],['🔴','פריחה'],['😭','בכי מוגבר'],['🙅','סירוב לאכול'],['😴','ישנוני במיוחד'],['💧','עיניים מדמיעות']];
-function htxt(x){return x.k==='tmp'?'חום '+x.v+'° ('+METH[x.m]+')':x.n}
+function htxt(x){return x.k==='tmp'?'חום '+x.v+'° · '+METH[x.m]:x.n}
 function tcls(v){return v>=38?'hi':(v>=37.5||v<36)?'wa':'ok'}
 function tword(v){return v>=38?'חום':v>=37.5?'מעט גבוה':v<36?'נמוך':'תקין'}
 function addHl(x){x.id=Date.now()+Math.random();x.t=Date.now();hl.push(x);sv('babyhealth',hl);rHealth();
@@ -443,7 +460,12 @@ var D={
 'תסמינים':['Symptoms','症状','लक्षण','Síntomas','الأعراض'],'תסמין אחר':['Other symptom','其他症状','अन्य लक्षण','Otro síntoma','عَرَض آخر'],'נזלת':['Runny nose','流鼻涕','नाक बहना','Mocos','سيلان الأنف'],'שיעול':['Cough','咳嗽','खांसी','Tos','سعال'],'הקאה':['Vomiting','呕吐','उल्टी','Vómito','قيء'],'שלשול':['Diarrhea','腹泻','दस्त','Diarrea','إسهال'],'עצירות':['Constipation','便秘','कब्ज़','Estreñimiento','إمساك'],'פריחה':['Rash','皮疹','चकत्ते','Sarpullido','طفح جلدي'],'בכי מוגבר':['More crying','哭闹增多','ज्यादा रोना','Más llanto','بكاء متزايد'],'סירוב לאכול':['Refusing to eat','拒食','खाने से इनकार','Rechaza comer','يرفض الأكل'],'ישנוני במיוחד':['Very drowsy','非常嗜睡','बहुत सुस्त','Muy somnoliento','نعسان جداً'],'עיניים מדמיעות':['Watery eyes','流泪','आँखों से पानी','Ojos llorosos','عيون دامعة'],'רישומים':['entries','条记录','प्रविष्टियाँ','registros','سجلات'],
 'תינוק מתחת לגיל 3 חודשים עם חום 38° ומעלה: לפנות מיד לרופא או למיון.':['Baby under 3 months with a fever of 38° or higher: seek a doctor or emergency care immediately.','3个月以下婴儿体温38°或以上：请立即就医或前往急诊。','3 महीने से छोटे शिशु को 38° या अधिक बुखार: तुरंत डॉक्टर या आपातकालीन सेवा से संपर्क करें।','Bebé menor de 3 meses con fiebre de 38° o más: acude de inmediato al médico o a urgencias.','رضيع أقل من 3 أشهر مع حرارة 38° أو أكثر: راجع الطبيب أو الطوارئ فوراً.'],
 'חום 38° ומעלה: מומלץ להתייעץ עם רופא, ומיד אם התינוק רדום, מסרב לאכול או מתקשה לנשום.':['Fever of 38° or higher: consult a doctor, and immediately if the baby is lethargic, refuses to eat, or has trouble breathing.','体温38°或以上：建议咨询医生；如果宝宝精神萎靡、拒绝进食或呼吸困难，请立即就医。','38° या अधिक बुखार: डॉक्टर से सलाह लें, और शिशु सुस्त हो, खाने से मना करे या सांस लेने में दिक्कत हो तो तुरंत।','Fiebre de 38° o más: consulta al médico, y de inmediato si el bebé está decaído, rechaza comer o le cuesta respirar.','حرارة 38° أو أكثر: يُنصح باستشارة الطبيب، وفوراً إذا كان الطفل خاملاً أو يرفض الأكل أو يجد صعوبة في التنفس.'],
-'יומן תינוק':['Baby log','宝宝日志','बच्चे का लॉग','Diario del bebé','سجل الطفل'],'סיכום':['Summary','汇总','सारांश','Resumen','الملخص'],'טעימות':['Tastings','尝试记录','स्वाद','Pruebas','التجارب'],'מדידות':['Measurements','测量','माप','Mediciones','القياسات'],'נולד בשבוע':['Born at week','出生孕周','जन्म सप्ताह','Nacido en la semana','وُلد في الأسبوع'],'השורה הבאה נועדה לייבוא':['The next line is for import','下一行用于导入','अगली पंक्ति आयात के लिए है','La siguiente línea es para importar','السطر التالي للاستيراد'],'לא למחוק':['do not delete','请勿删除','मिटाएँ नहीं','no borrar','لا تحذفه']
+'יומן תינוק':['Baby log','宝宝日志','बच्चे का लॉग','Diario del bebé','سجل الطفل'],'סיכום':['Summary','汇总','सारांश','Resumen','الملخص'],'טעימות':['Tastings','尝试记录','स्वाद','Pruebas','التجارب'],'מדידות':['Measurements','测量','माप','Mediciones','القياسات'],'נולד בשבוע':['Born at week','出生孕周','जन्म सप्ताह','Nacido en la semana','وُلد في الأسبوع'],'השורה הבאה נועדה לייבוא':['The next line is for import','下一行用于导入','अगली पंक्ति आयात के लिए है','La siguiente línea es para importar','السطر التالي للاستيراد'],'הנתונים נשמרים רק במכשיר הזה. ניקוי נתוני דפדפן ימחק אותם, לכן כדאי לייצא מדי פעם.':['Data is saved only on this device. Clearing browser data will delete it, so it is worth exporting from time to time.','数据仅保存在此设备上。清除浏览器数据会将其删除，因此建议定期导出。','डेटा केवल इसी डिवाइस पर सहेजा जाता है। ब्राउज़र डेटा साफ़ करने पर यह मिट जाएगा, इसलिए समय-समय पर निर्यात करना अच्छा रहेगा।','Los datos se guardan solo en este dispositivo. Borrar los datos del navegador los eliminará, por eso conviene exportarlos de vez en cuando.','تُحفظ البيانات على هذا الجهاز فقط. مسح بيانات المتصفح سيحذفها، لذا يُفضَّل التصدير من وقت لآخر.'],
+"לחיצה על האימוג׳י מחליפה תגובה":["Tap the emoji to change the reaction", "点击表情可更改反应", "प्रतिक्रिया बदलने के लिए इमोजी पर टैप करें", "Toca el emoji para cambiar la reacción", "اضغط على الرمز التعبيري لتغيير رد الفعل"],
+"קצב שונה בין תינוקות. חששות: לפנות לאחות טיפת חלב או לרופא.":["Every baby develops at their own pace. If you have concerns, talk to a child health clinic nurse or a doctor.", "每个宝宝发育节奏不同。如有担忧，请咨询儿童保健护士或医生。", "हर शिशु अपनी गति से विकसित होता है। चिंता हो तो बाल स्वास्थ्य क्लिनिक की नर्स या डॉक्टर से बात करें।", "Cada bebé se desarrolla a su ritmo. Si tienes dudas, consulta con la enfermera pediátrica o un médico.", "يتطور كل طفل بوتيرته. عند القلق يُرجى مراجعة ممرضة رعاية الطفل أو الطبيب."],
+"הערכה גסה לפי מועד הלידה הצפוי, ולא אבחון. כל תינוק בקצב שלו, והתאריכים יכולים לזוז בשבוע-שבועיים.":["A rough estimate based on the expected due date, not a diagnosis. Every baby has their own pace, and dates can shift by a week or two.", "根据预产期的粗略估计，并非诊断。每个宝宝节奏不同，日期可能相差一两周。", "अपेक्षित प्रसव तिथि पर आधारित मोटा अनुमान, निदान नहीं। हर शिशु की अपनी गति होती है और तिथियाँ एक-दो सप्ताह आगे-पीछे हो सकती हैं।", "Estimación aproximada según la fecha probable de parto, no un diagnóstico. Cada bebé va a su ritmo y las fechas pueden variar una o dos semanas.", "تقدير تقريبي بحسب تاريخ الولادة المتوقع وليس تشخيصاً. لكل طفل وتيرته وقد تتحرك التواريخ أسبوعاً أو أسبوعين."],
+"מידע כללי בלבד, לא תחליף לרופא. תינוק מתחת לגיל 3 חודשים עם חום 38° ומעלה: לפנות מיד לרופא.":["General information only, not a substitute for a doctor. Baby under 3 months with a fever of 38° or higher: see a doctor immediately.", "仅供一般参考，不能替代医生。3个月以下婴儿体温达38°或以上：请立即就医。", "केवल सामान्य जानकारी, डॉक्टर का विकल्प नहीं। 3 महीने से छोटे शिशु को 38° या अधिक बुखार: तुरंत डॉक्टर को दिखाएँ।", "Información general, no sustituye al médico. Bebé menor de 3 meses con fiebre de 38° o más: acude de inmediato al médico.", "معلومات عامة فقط وليست بديلاً عن الطبيب. رضيع أقل من 3 أشهر مع حرارة 38° أو أكثر: راجع الطبيب فوراً."],
+'לא למחוק':['do not delete','请勿删除','मिटाएँ नहीं','no borrar','لا تحذفه']
 };
 var AGO=['{} ago','{}前','{} पहले','hace {}','منذ {}'],INN=['in {}','{}后','{} में','en {}','بعد {}'];
 function trc(c,i){
@@ -477,6 +499,12 @@ rFood();rDev();rSet();rHealth();
 render();setInterval(function(){render();rHealth()},30000);
 setLang(LANG);
 </script>
-  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "952d4572d18b49028fdb3e5b495c2849"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+// PWA: רישום service worker (רק ב-HTTPS או localhost) ובקשת אחסון קבוע כדי שהדפדפן לא ימחק את הנתונים
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+</script>
 </body>
 </html>
