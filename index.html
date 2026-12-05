@@ -62,8 +62,8 @@ input{font:inherit;font-size:17px;background:var(--bg);color:var(--tx);border:1p
 .row.al{outline:2px solid var(--ac)}
 section[hidden]{display:none}
 .top{flex-wrap:wrap;gap:8px}.top h1{display:none}
-.nm{flex:1 1 150px;font-size:22px;font-weight:700}
-.top .ex{padding:13px 14px}.ex.s2{background:var(--card);color:var(--tx)}
+.nm{flex:1 1 90px;font-size:22px;font-weight:700}
+.top .ex{padding:13px 10px;font-size:15px}.ex.s2{background:var(--card);color:var(--tx)}
 #imodal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:5}
 #imodal.on{display:flex}
 .tabs button{font-size:14px;padding:14px 2px}
@@ -79,26 +79,38 @@ section[hidden]{display:none}
 #twarn .empty{font-weight:700;color:var(--tx);background:var(--card);border-radius:14px;margin-top:8px;text-align:start}
 .note{color:var(--mu);font-size:13px;text-align:center;margin:6px 4px 0;line-height:1.4}
 .dn{width:3.3em;text-align:center;padding:6px 2px;font-size:17px}
-.langs .chip{padding:6px 12px;font-size:14px}
+.langs{gap:4px;flex-wrap:nowrap;overflow-x:auto}.langs .chip{padding:6px 8px;font-size:13px;white-space:nowrap;flex:none}
 .ti{font:inherit;font-size:17px;font-variant-numeric:tabular-nums;color:var(--mu);background:none;border:0;border-bottom:1px dashed var(--mu);border-radius:0;padding:2px 0;width:5.2em;direction:ltr;text-align:center}
 .inf{width:32px;height:32px;border-radius:50%;background:none;border:1.5px solid currentColor;font:italic 700 15px Georgia,serif;margin-inline-start:6px;padding:0;color:inherit;vertical-align:middle;opacity:.85}
 #lmodal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:5}
 #lmodal.on{display:flex}
 #lb{max-height:52vh;overflow:auto;line-height:1.6;font-size:16px}
 #lb p{margin:6px 0}#lb b{display:block;margin-top:10px}#lb ul{margin:4px 0;padding-inline-start:22px}
+.b{min-height:70px;font-size:16px;border-radius:16px;padding:6px 2px;gap:2px}
+.b .i{font-size:26px}.b small{font-size:11px;min-height:13px}
+.wide{min-height:54px;gap:10px}.g3 .b.oth{min-height:62px}
+.g4{grid-template-columns:repeat(4,1fr)}.g4 .b{font-size:14px}
+.grid{gap:8px}h2{margin:10px 4px 4px;font-size:13px}
+.sum{padding:8px 4px;font-size:16px}.sum small{font-size:11px}
+.top{flex-wrap:nowrap}.nm{flex:1 1 90px;min-width:0;font-size:20px}.top .ex{padding:13px 10px;font-size:15px;white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
   <div class="chips langs" id="langs" data-nt style="margin-bottom:8px"></div>
-  <div class="top"><h1>👶 יומן</h1><input id="nm" class="nm" placeholder="👶 שם התינוק" maxlength="40"><button class="ex" id="exBtn">ייצוא</button><button class="ex s2" id="imBtn">ייבוא</button></div>
+  <div class="top"><h1>👶 יומן</h1><input id="nm" class="nm" placeholder="👶 שם התינוק" maxlength="40"><button class="ex" id="exBtn">ייצוא</button><button class="ex s2" id="imBtn">ייבוא</button><button class="ex" id="instBtn">התקנה</button></div>
   <div class="note">הנתונים נשמרים רק במכשיר הזה. ניקוי נתוני דפדפן ימחק אותם, לכן כדאי לייצא מדי פעם.</div>
-  <div class="tabs" id="tabs"><button data-p="p1" class="on">יומן</button><button data-p="p2">אוכל</button><button data-p="p3">התפתחות</button><button data-p="p4">קפיצות</button><button data-p="p5">בריאות</button></div>
+  <div class="tabs" id="tabs"><button data-p="p1" class="on">יומן</button><button data-p="p2">טעימות</button><button data-p="p3">התפתחות</button><button data-p="p4">בריאות</button></div>
   <section id="p1">
-  <div class="sum" id="sum"></div>
+  <div class="grid"><button class="b slp wide" id="sleepBtn"></button></div>
+
+  <h2>עוד</h2>
+  <div class="grid g3"><button class="b oth" data-k="vd"><span class="i">☀️</span>ויטמין D<small></small></button>
+  <button class="b oth" data-k="fe"><span class="i">🟤</span>ברזל<small></small></button>
+  <button class="b oth" data-k="md"><span class="i">💊</span>תרופה<small></small></button></div>
 
   <h2>האכלה</h2>
-  <div class="grid">
+  <div class="grid g4">
     <button class="b feed" data-k="bl"><span class="i">🤱</span>שמאל<small></small></button>
     <button class="b feed" data-k="br"><span class="i">🤱</span>ימין<small></small></button>
     <button class="b feed" data-k="bt"><span class="i">🍼</span>בקבוק<small></small></button>
@@ -112,14 +124,8 @@ section[hidden]{display:none}
     <button class="b dia" data-k="pb"><span class="i">💧💩</span>שניהם<small></small></button>
   </div>
 
-  <h2>שינה</h2>
-  <div class="grid"><button class="b slp wide" id="sleepBtn"></button></div>
-
-  <h2>עוד</h2>
-  <div class="grid g3"><button class="b oth" data-k="vd"><span class="i">☀️</span>ויטמין D<small></small></button>
-  <button class="b oth" data-k="fe"><span class="i">🟤</span>ברזל<small></small></button>
-  <button class="b oth" data-k="md"><span class="i">💊</span>תרופה<small></small></button></div>
-
+  <div class="sum" id="sum" style="margin-top:14px"></div>
+  <div class="sum" id="sum2" style="margin-top:8px"></div>
   <h2>היום</h2>
   <div id="log"></div>
   </section>
@@ -130,24 +136,22 @@ section[hidden]{display:none}
   <div class="empty">לחיצה על האימוג׳י מחליפה תגובה</div>
 </section>
 <section id="p3" hidden>
-  
-  <h2>מדידה חדשה</h2>
-  <div class="frm"><input id="mw" inputmode="decimal" placeholder="משקל ק״ג"><input id="ml" inputmode="decimal" placeholder="אורך ס״מ"><input id="mh" inputmode="decimal" placeholder="היקף ראש"></div>
-  <div class="acts"><button class="p" id="msave">שמור מדידה</button></div>
-  <div id="mlog" style="margin-top:10px"></div>
-  <h2>אבני דרך</h2><div id="mil"></div>
-  <div class="empty">קצב שונה בין תינוקות. חששות: לפנות לאחות טיפת חלב או לרופא.</div>
-</section>
-<section id="p4" hidden>
   <h2>תאריך לידה</h2><div class="frm"><input type="date" id="bd"><b id="age"></b></div>
   <h2>נולד בשבוע הריון</h2>
   <div class="frm"><input id="gw" type="number" inputmode="numeric" min="23" max="44" placeholder="שבוע"><input id="gd" type="number" inputmode="numeric" min="0" max="6" placeholder="יום (0-6)"></div>
   <div class="sum" id="agebox" style="margin-top:12px"></div>
+  <h2>מדידה חדשה</h2>
+  <div class="frm"><input id="mw" inputmode="decimal" placeholder="משקל ק״ג"><input id="ml" inputmode="decimal" placeholder="אורך ס״מ"><input id="mh" inputmode="decimal" placeholder="היקף ראש"></div>
+  <div class="acts"><button class="p" id="msave">שמור מדידה</button></div>
+  <div id="mlog" style="margin-top:10px"></div>
   <h2>קפיצות התפתחות</h2>
   <div style="overflow-x:auto"><table id="leaps"></table></div>
   <div class="empty">הערכה גסה לפי מועד הלידה הצפוי, ולא אבחון. כל תינוק בקצב שלו, והתאריכים יכולים לזוז בשבוע-שבועיים.</div>
+  <h2>אבני דרך</h2><div id="mil"></div>
+  <div class="empty">קצב שונה בין תינוקות. חששות: לפנות לאחות טיפת חלב או לרופא.</div>
 </section>
-<section id="p5" hidden>
+<section id="p4" hidden>
+  <div class="grid"><button class="b oth wide" data-k="md"><span class="i">💊</span>תרופה<small></small></button></div>
   <h2>חום</h2>
   <div class="frm"><input id="tv" inputmode="decimal" placeholder="°C  37.5"><button class="ex" id="tsave">שמור</button></div>
   <div class="chips" id="tm" style="margin-top:10px"></div>
@@ -190,6 +194,11 @@ function $(s){return document.querySelector(s)}
 function hm(t){var d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function dayKey(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function dayStr(t){return new Date(t).toLocaleDateString(LC(),{weekday:'long',day:'numeric',month:'numeric'})}
+function gapAvg(l){if(l.length<2)return null;l=l.slice().sort(function(a,b){return a.t-b.t});var s=0;for(var i=1;i<l.length;i++)s+=l[i].t-l[i-1].t;return Math.round(s/(l.length-1)/60000)}
+function avgs(d){var f=d.filter(function(e){return e.k==='bl'||e.k==='br'||e.k==='bt'}),t=d.filter(function(e){return e.k==='pe'||e.k==='po'||e.k==='pb'}),z=d.filter(function(e){return e.k==='sl'&&e.v});
+  return [gapAvg(f),gapAvg(t),z.length?Math.round(z.reduce(function(a,e){return a+e.v},0)/z.length):null]}
+function av(m){return m===null?'—':dur(m)}
+function sum2(td){var a=avgs(td);$('#sum2').innerHTML='<span>'+av(a[0])+'<small>ממוצע בין האכלות</small></span><span>'+av(a[1])+'<small>ממוצע בין טיטולים</small></span><span>'+av(a[2])+'<small>שינה ממוצעת</small></span>'}
 function dur(m){var h=Math.floor(m/60),r=m%60;return h?h+':'+String(r).padStart(2,'0')+' ש׳':r+' דק׳'}
 function ago(t){var m=Math.floor((Date.now()-t)/60000);if(m<1)return 'עכשיו';return 'לפני '+dur(m)}
 function label(e){var s=T[e.k][1];if(e.k==='sl')s+=' '+dur(e.v||0);else if(e.k==='bt'&&e.v)s+=' '+e.v+' מ״ל';else if(e.k==='md'&&e.n)s+=' · '+e.n;return s}
@@ -238,11 +247,11 @@ $('#sleepBtn').onclick=function(){
   else{sleepStart=Date.now();saveSleep();render()}
 };
 
-function render(){
+function render(){rHealth();
   var today=dayKey(Date.now()),td=ev.filter(function(e){return dayKey(e.t)===today});
   var c=function(ks){return td.filter(function(e){return ks.indexOf(e.k)>-1}).length};
   var sl=td.filter(function(e){return e.k==='sl'}).reduce(function(a,e){return a+(e.v||0)},0);
-  $('#sum').innerHTML='<span>'+c(['bl','br','bt'])+'<small>🍼 האכלות</small></span><span>'+c(['pe','pb'])+'<small>💧 פיפי</small></span><span>'+c(['po','pb'])+'<small>💩 קקי</small></span><span>'+(sl?dur(sl):'0')+'<small>😴 שינה</small></span>';
+  sum2(td);$('#sum').innerHTML='<span>'+c(['bl','br','bt'])+'<small>🍼 האכלות</small></span><span>'+c(['pe','pb'])+'<small>💧 פיפי</small></span><span>'+c(['po','pb'])+'<small>💩 קקי</small></span><span>'+(sl?dur(sl):'0')+'<small>😴 שינה</small></span>';
   document.querySelectorAll('[data-k]').forEach(function(b){
     var k=b.dataset.k,l=ev.filter(function(e){return e.k===k}).pop();
     b.querySelector('small').textContent=l?ago(l.t):'';
@@ -276,7 +285,7 @@ function build(){
   order.reverse().forEach(function(k){
     var d=days[k],n=function(ks){return d.filter(function(e){return ks.indexOf(e.k)>-1}).length};
     var sl=d.filter(function(e){return e.k==='sl'}).reduce(function(a,e){return a+(e.v||0)},0);
-    out.push('','== '+dayStr(d[0].t)+' ==','סיכום: האכלות '+n(['bl','br','bt'])+' | פיפי '+n(['pe','pb'])+' | קקי '+n(['po','pb'])+' | שינה '+dur(sl),'');
+    out.push('','== '+dayStr(d[0].t)+' ==','סיכום: האכלות '+n(['bl','br','bt'])+' | פיפי '+n(['pe','pb'])+' | קקי '+n(['po','pb'])+' | שינה '+dur(sl),'ממוצעים: בין האכלות '+av(avgs(d)[0])+' | בין טיטולים '+av(avgs(d)[1])+' | שינה '+av(avgs(d)[2]),'');
     d.forEach(function(e){out.push(hm(e.t)+'  '+label(e))});
   });
   return out.concat(extras()).join('\n');
@@ -354,7 +363,7 @@ $('#msave').onclick=function(){var p=function(id){return parseFloat(String($(id)
   ms.push(m);sv('babymeas',ms);['#mw','#ml','#mh'].forEach(function(s){$(s).value=''});rDev()};
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){
   document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
-  ['p1','p2','p3','p4','p5'].forEach(function(p){$('#'+p).hidden=p!==b.dataset.p});expire();window.scrollTo(0,0)}});
+  ['p1','p2','p3','p4'].forEach(function(p){$('#'+p).hidden=p!==b.dataset.p});expire();window.scrollTo(0,0)}});
 var nm=ld('babyname','');
 function pack(){return btoa(unescape(encodeURIComponent(JSON.stringify({v:1,name:nm,bd:bd,ga:ga,hl:hl,ev:ev,fd:fd,ms:ms,dn:dn}))))}
 function doImport(txt){var m=txt.match(/#DATA:(\S+)/),msg=$('#imsg');
@@ -413,7 +422,7 @@ $('#lmodal').onclick=function(e){if(e.target===this)this.className=''};
 var hl=ld('babyhealth',[]),tmeth=ld('babytm','ax');
 var METH={ax:'בית שחי',ear:'אוזן',fh:'מצח',re:'פי הטבעת'};
 var SYM=[['🤧','נזלת'],['😷','שיעול'],['🤮','הקאה'],['💦','שלשול'],['🪨','עצירות'],['🔴','פריחה'],['😭','בכי מוגבר'],['🙅','סירוב לאכול'],['😴','ישנוני במיוחד'],['💧','עיניים מדמיעות']];
-function htxt(x){return x.k==='tmp'?'חום '+x.v+'° · '+METH[x.m]:x.n}
+function htxt(x){return x.k==='tmp'?'חום '+x.v+'° · '+METH[x.m]:x.k==='md'?'תרופה'+(x.n?' · '+x.n:''):x.n}
 function tcls(v){return v>=38?'hi':(v>=37.5||v<36)?'wa':'ok'}
 function tword(v){return v>=38?'חום':v>=37.5?'מעט גבוה':v<36?'נמוך':'תקין'}
 function addHl(x){x.id=Date.now()+Math.random();x.t=Date.now();hl.push(x);sv('babyhealth',hl);rHealth();
@@ -428,16 +437,27 @@ function rHealth(){
     if(lt.v>=38){var days=bd?(Date.now()-new Date(bd+'T12:00:00'))/864e5:null;
       W.appendChild(mk('div','empty',(days===null||days<90)?'תינוק מתחת לגיל 3 חודשים עם חום 38° ומעלה: לפנות מיד לרופא או למיון.':'חום 38° ומעלה: מומלץ להתייעץ עם רופא, ומיד אם התינוק רדום, מסרב לאכול או מתקשה לנשום.'))}}
   var L=$('#hlog');L.innerHTML='';
-  if(!hl.length)L.appendChild(mk('div','empty','אין עדיין'));
-  hl.slice().sort(function(a,b){return b.t-a.t}).slice(0,40).forEach(function(x){
+  var all=hl.concat(ev.filter(function(e){return e.k==='md'}).map(function(e){return {k:'md',t:e.t,n:e.n,_e:e}}));
+  if(!all.length)L.appendChild(mk('div','empty','אין עדיין'));
+  all.sort(function(a,b){return b.t-a.t}).slice(0,40).forEach(function(x){
     var r=mk('div','row'+(x.k==='tmp'&&x.v>=38?' al':'')),t=mk('span','t',dshort(x.t)+' '+hm(x.t));t.style.minWidth='84px';
-    r.appendChild(t);r.appendChild(mk('span','',(x.k==='tmp'?'🌡️ ':'')+htxt(x)));
-    var d=mk('button','x','✕');d.onclick=function(){if(confirm('למחוק?')){hl=hl.filter(function(y){return y!==x});sv('babyhealth',hl);rHealth()}};
+    r.appendChild(t);r.appendChild(mk('span','',(x.k==='tmp'?'🌡️ ':x.k==='md'?'💊 ':'')+htxt(x)));
+    var d=mk('button','x','✕');d.onclick=function(){if(confirm('למחוק?')){if(x._e){ev=ev.filter(function(y){return y.id!==x._e.id});save();render()}else{hl=hl.filter(function(y){return y!==x});sv('babyhealth',hl);rHealth()}}};
     r.appendChild(d);L.appendChild(r)});
 }
 $('#tsave').onclick=function(){var v=parseFloat(String($('#tv').value).replace(',','.'));if(!(v>30&&v<43))return;addHl({k:'tmp',v:Math.round(v*10)/10,m:tmeth});$('#tv').value=''};
 $('#tv').onkeydown=function(e){if(e.key==='Enter')$('#tsave').onclick()};
 $('#sadd').onclick=function(){var s=$('#sin').value.trim();if(!s)return;addHl({k:'sym',n:s});$('#sin').value=''};
+var _ip=null,_inst=$('#instBtn');
+function _standalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();_ip=e;_inst.style.display=''});
+window.addEventListener('appinstalled',function(){_ip=null;_inst.style.display='none'});
+if(_standalone())_inst.style.display='none';
+_inst.onclick=function(){
+  if(_ip){_ip.prompt();_ip=null;_inst.style.display='none';return}
+  $('#lt').textContent='התקנה';$('#lw').textContent='';
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),msg=(location.protocol==='file:'||window.self!==window.top)?'אי אפשר להתקין מכאן. ההתקנה זמינה כשהאפליקציה פתוחה מכתובת אתר מאובטחת (HTTPS) משלכם, לא מתוך claude.ai ולא מקובץ מקומי.':ios?'באייפון: לחצו על כפתור השיתוף בספארי ואז על "הוספה למסך הבית".':'בכרום: תפריט ⋮ ← "התקנת אפליקציה" או "הוספה למסך הבית". במחשב: סמל ההתקנה בשורת הכתובת.';$('#lb').innerHTML='<p>'+msg+'</p>';
+  $('#lmodal').className='on'};
 document.addEventListener('visibilitychange',function(){if(document.hidden)fl()});window.addEventListener('pagehide',fl);
 var LANG=ld('babylang','he'),LI={en:0,zh:1,hi:2,es:3,ar:4},OR=new WeakMap();
 function LC(){return {he:'he-IL',en:'en-US',zh:'zh-CN',hi:'hi-IN',es:'es-ES',ar:'ar-u-nu-latn'}[LANG]||'he-IL'}
@@ -465,6 +485,35 @@ var D={
 "קצב שונה בין תינוקות. חששות: לפנות לאחות טיפת חלב או לרופא.":["Every baby develops at their own pace. If you have concerns, talk to a child health clinic nurse or a doctor.", "每个宝宝发育节奏不同。如有担忧，请咨询儿童保健护士或医生。", "हर शिशु अपनी गति से विकसित होता है। चिंता हो तो बाल स्वास्थ्य क्लिनिक की नर्स या डॉक्टर से बात करें।", "Cada bebé se desarrolla a su ritmo. Si tienes dudas, consulta con la enfermera pediátrica o un médico.", "يتطور كل طفل بوتيرته. عند القلق يُرجى مراجعة ممرضة رعاية الطفل أو الطبيب."],
 "הערכה גסה לפי מועד הלידה הצפוי, ולא אבחון. כל תינוק בקצב שלו, והתאריכים יכולים לזוז בשבוע-שבועיים.":["A rough estimate based on the expected due date, not a diagnosis. Every baby has their own pace, and dates can shift by a week or two.", "根据预产期的粗略估计，并非诊断。每个宝宝节奏不同，日期可能相差一两周。", "अपेक्षित प्रसव तिथि पर आधारित मोटा अनुमान, निदान नहीं। हर शिशु की अपनी गति होती है और तिथियाँ एक-दो सप्ताह आगे-पीछे हो सकती हैं।", "Estimación aproximada según la fecha probable de parto, no un diagnóstico. Cada bebé va a su ritmo y las fechas pueden variar una o dos semanas.", "تقدير تقريبي بحسب تاريخ الولادة المتوقع وليس تشخيصاً. لكل طفل وتيرته وقد تتحرك التواريخ أسبوعاً أو أسبوعين."],
 "מידע כללי בלבד, לא תחליף לרופא. תינוק מתחת לגיל 3 חודשים עם חום 38° ומעלה: לפנות מיד לרופא.":["General information only, not a substitute for a doctor. Baby under 3 months with a fever of 38° or higher: see a doctor immediately.", "仅供一般参考，不能替代医生。3个月以下婴儿体温达38°或以上：请立即就医。", "केवल सामान्य जानकारी, डॉक्टर का विकल्प नहीं। 3 महीने से छोटे शिशु को 38° या अधिक बुखार: तुरंत डॉक्टर को दिखाएँ।", "Información general, no sustituye al médico. Bebé menor de 3 meses con fiebre de 38° o más: acude de inmediato al médico.", "معلومات عامة فقط وليست بديلاً عن الطبيب. رضيع أقل من 3 أشهر مع حرارة 38° أو أكثر: راجع الطبيب فوراً."],
+"התקנה":["Install", "安装", "इंस्टॉल करें", "Instalar", "تثبيت"],
+"ממוצע בין האכלות":["Avg. between feeds", "喂养平均间隔", "आहार के बीच औसत", "Prom. entre tomas", "متوسط بين الرضعات"],
+"ממוצע בין טיטולים":["Avg. between diapers", "换尿布平均间隔", "डायपर के बीच औसत", "Prom. entre pañales", "متوسط بين الحفاضات"],
+"שינה ממוצעת":["Avg. sleep", "平均睡眠", "औसत नींद", "Sueño prom.", "متوسط النوم"],
+"ממוצעים":["Averages", "平均值", "औसत", "Promedios", "المتوسطات"],
+"בין האכלות":["between feeds", "喂养间隔", "आहार के बीच", "entre tomas", "بين الرضعات"],
+"בין טיטולים":["between diapers", "换尿布间隔", "डायपर के बीच", "entre pañales", "بين الحفاضات"],
+"באייפון: לחצו על כפתור השיתוף בספארי ואז על \"הוספה למסך הבית\".":["On iPhone: tap the Share button in Safari, then \"Add to Home Screen\".", "在 iPhone 上：点击 Safari 中的“分享”按钮，然后选择“添加到主屏幕”。", "iPhone पर: Safari में शेयर बटन दबाएँ, फिर \"होम स्क्रीन में जोड़ें\" चुनें।", "En iPhone: toca el botón Compartir en Safari y luego \"Añadir a pantalla de inicio\".", "على الآيفون: اضغط زر المشاركة في سفاري ثم \"إضافة إلى الشاشة الرئيسية\"."],
+"חיוך חברתי":["Social smile", "社交性微笑", "सामाजिक मुस्कान", "Sonrisa social", "ابتسامة اجتماعية"],
+"עוקב אחרי עצם":["Follows an object", "目光追随物体", "वस्तु का पीछा करता है", "Sigue un objeto con la mirada", "يتتبع جسماً بعينيه"],
+"מרים ראש על הבטן":["Lifts head on tummy", "俯卧抬头", "पेट के बल सिर उठाता है", "Levanta la cabeza boca abajo", "يرفع رأسه على بطنه"],
+"צוחק בקול":["Laughs out loud", "大声笑", "ज़ोर से हँसता है", "Se ríe a carcajadas", "يضحك بصوت عالٍ"],
+"ראש יציב":["Steady head", "头部稳定", "सिर स्थिर", "Sostiene la cabeza", "ثبات الرأس"],
+"אוחז בחפץ":["Grasps objects", "抓握物品", "वस्तु पकड़ता है", "Agarra objetos", "يمسك الأشياء"],
+"מתהפך":["Rolls over", "翻身", "पलटता है", "Se da la vuelta", "يتقلّب"],
+"מתהפך לשני הצדדים":["Rolls both ways", "双向翻身", "दोनों तरफ पलटता है", "Se voltea hacia ambos lados", "يتقلّب في الاتجاهين"],
+"יושב עם תמיכה":["Sits with support", "扶坐", "सहारे से बैठता है", "Se sienta con apoyo", "يجلس بمساعدة"],
+"מעביר חפץ מיד ליד":["Passes object hand to hand", "双手传递物品", "वस्तु एक हाथ से दूसरे में देता है", "Pasa un objeto de mano a mano", "ينقل الشيء من يد إلى يد"],
+"מגמגם":["Babbles", "咿呀学语", "बड़बड़ाता है", "Balbucea", "يناغي"],
+"יושב לבד":["Sits alone", "独坐", "अकेले बैठता है", "Se sienta solo", "يجلس وحده"],
+"זוחל או מתקדם":["Crawls or moves forward", "爬行或向前移动", "रेंगता है या आगे बढ़ता है", "Gatea o avanza", "يزحف أو يتقدّم"],
+"אחיזה באצבעות":["Finger grasp", "手指抓握", "उँगलियों से पकड़", "Agarre con los dedos", "مسك بالأصابع"],
+"מגיב לשם":["Responds to name", "听到名字有反应", "नाम पर प्रतिक्रिया", "Responde a su nombre", "يستجيب لاسمه"],
+"עומד בתמיכה":["Stands with support", "扶站", "सहारे से खड़ा होता है", "Se para con apoyo", "يقف بمساعدة"],
+"צעד ראשון":["First step", "第一步", "पहला कदम", "Primer paso", "الخطوة الأولى"],
+"מילה ראשונה":["First word", "第一个词", "पहला शब्द", "Primera palabra", "الكلمة الأولى"],
+"מנופף שלום":["Waves bye-bye", "挥手再见", "हाथ हिलाकर अलविदा", "Dice adiós con la mano", "يلوّح بالسلام"],
+"אי אפשר להתקין מכאן. ההתקנה זמינה כשהאפליקציה פתוחה מכתובת אתר מאובטחת (HTTPS) משלכם, לא מתוך claude.ai ולא מקובץ מקומי.":["Installing is not possible from here. Installation is available when the app is opened from your own secure (HTTPS) web address, not from claude.ai or a local file.", "无法在此安装。只有从您自己的安全（HTTPS）网址打开应用时才能安装，不能在 claude.ai 或本地文件中安装。", "यहाँ से इंस्टॉल नहीं हो सकता। इंस्टॉलेशन तभी उपलब्ध है जब ऐप आपके अपने सुरक्षित (HTTPS) वेब पते से खुला हो, claude.ai या स्थानीय फ़ाइल से नहीं।", "No se puede instalar desde aquí. La instalación está disponible cuando la app se abre desde tu propia dirección web segura (HTTPS), no desde claude.ai ni desde un archivo local.", "لا يمكن التثبيت من هنا. التثبيت متاح عند فتح التطبيق من عنوان الويب الآمن (HTTPS) الخاص بك، وليس من claude.ai أو من ملف محلي."],
+"בכרום: תפריט ⋮ ← \"התקנת אפליקציה\" או \"הוספה למסך הבית\". במחשב: סמל ההתקנה בשורת הכתובת.":["In Chrome: menu ⋮ → \"Install app\" or \"Add to Home screen\". On a computer: the install icon in the address bar.", "在 Chrome 中：菜单 ⋮ → “安装应用”或“添加到主屏幕”。在电脑上：地址栏中的安装图标。", "Chrome में: मेनू ⋮ → \"ऐप इंस्टॉल करें\" या \"होम स्क्रीन पर जोड़ें\"। कंप्यूटर पर: एड्रेस बार में इंस्टॉल आइकन।", "En Chrome: menú ⋮ → \"Instalar app\" o \"Añadir a pantalla de inicio\". En ordenador: el icono de instalación en la barra de direcciones.", "في كروم: القائمة ⋮ ← \"تثبيت التطبيق\" أو \"إضافة إلى الشاشة الرئيسية\". على الكمبيوتر: أيقونة التثبيت في شريط العنوان."],
 'לא למחוק':['do not delete','请勿删除','मिटाएँ नहीं','no borrar','لا تحذفه']
 };
 var AGO=['{} ago','{}前','{} पहले','hace {}','منذ {}'],INN=['in {}','{}后','{} में','en {}','بعد {}'];

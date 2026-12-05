@@ -1,5 +1,5 @@
 // Service worker: מאפשר עבודה בלי אינטרנט. לעדכון האפליקציה יש להעלות גרסה חדשה של CACHE.
-const CACHE = 'baby-log-v1';
+const CACHE = 'baby-log-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
